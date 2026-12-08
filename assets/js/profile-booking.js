@@ -20,6 +20,7 @@
   }
 
   const mount = document.querySelector("[data-profile-booking]");
+  const categoryNavMount = document.querySelector("[data-profile-category-nav]");
   if (!mount) return;
 
   const profile = mount.dataset.profileBooking;
@@ -88,7 +89,8 @@
   const heading = document.createElement("div");
   heading.className = "profile-booking-heading";
   heading.innerHTML = '<h3 class="profile-booking-title">Services</h3><p class="profile-booking-tax-note">Taxes incluses dans les prix affichés.</p>';
-  mount.append(nav, heading, sections);
+  mount.append(heading, sections);
+  (categoryNavMount || mount).appendChild(nav);
 
   nav.addEventListener("click", event => {
     const button = event.target.closest("[data-profile-category]");
