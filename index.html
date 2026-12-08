@@ -7,7 +7,7 @@
 <meta name="description" content="MRC Salon — coiffure pour femmes, hommes et enfants au 171 Rue Saint-Charles Ouest, Longueuil. Une histoire qui se poursuit depuis 1991."/>
 <title>MRC Salon | Coiffure à Longueuil</title>
 <link rel="icon" type="image/png" href="assets/img/favicon-mrc.png?v=20261208"/>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261208f"/>
+<link rel="stylesheet" href="assets/css/styles.css?v=20261208g"/>
 <script defer src="assets/js/config.js"></script>
 <script defer src="assets/js/main.js?v=44"></script>
 <script defer src="assets/js/velaris.js"></script>
@@ -179,13 +179,31 @@
   <div class="map-choice-panel"><button aria-label="Fermer" class="map-choice-close" data-map-close type="button">×</button><span class="eyebrow">Itinéraire</span><h2 id="mapChoiceTitle">Ouvrir l’adresse avec</h2><p>171 Rue Saint-Charles O, Longueuil, QC J4H 1C8</p><div class="map-choice-actions"><a class="map-app apple" href="https://maps.apple.com/?q=MRC%20Salon&address=171%20Rue%20Saint-Charles%20O,%20Longueuil,%20QC%20J4H%201C8" rel="noopener" target="_blank"><span class="map-app-icon"></span><span><strong>Plans</strong><small>Apple Maps</small></span></a><a class="map-app google" href="https://www.google.com/maps/search/?api=1&query=171+Rue+Saint-Charles+O+Longueuil+QC+J4H+1C8" rel="noopener" target="_blank"><span class="map-app-icon">G</span><span><strong>Google Maps</strong><small>Ouvrir l’itinéraire</small></span></a></div></div>
 </div>
 
-<div class="transition-pop" id="transitionPop" role="status" aria-live="polite">
+<div class="transition-backdrop" id="transitionBackdrop" aria-hidden="true"></div>
+<div class="transition-pop" id="transitionPop" role="dialog" aria-modal="true" aria-labelledby="transitionTitle" tabindex="-1">
   <button class="transition-close" id="transitionClose" aria-label="Fermer" type="button">×</button>
-  <div class="transition-logos"><img class="legacy-logo" src="assets/img/maryse-racine-logo.webp" alt="Logo Maryse Racine Coiffure & Boutique"/><span class="transition-arrow" aria-hidden="true">↓</span><img class="new-logo" src="assets/img/mrc-logo.webp" alt="MRC Salon"/></div>
-  <div class="transition-copy"><span class="eyebrow">Une nouvelle identité</span><strong>Maryse Racine Coiffure devient MRC Salon</strong><p>Même équipe, même savoir-faire et le même accueil chaleureux, avec une nouvelle identité.</p><a href="#histoire">Découvrir notre histoire →</a></div>
+  <div class="transition-logos">
+    <img class="legacy-logo" src="assets/img/maryse-racine-logo.webp" alt="Ancien logo de Maryse Racine Coiffure & Boutique"/>
+    <span class="transition-arrow" aria-hidden="true">↓</span>
+    <img class="new-logo" src="assets/img/mrc-logo.webp" alt="Nouveau logo MRC Salon"/>
+  </div>
+  <div class="transition-copy">
+    <span class="eyebrow">Une nouvelle identité</span>
+    <h2 id="transitionTitle">Maryse Racine Coiffure devient MRC Salon</h2>
+    <p>Même équipe, même savoir-faire et le même accueil chaleureux, avec une nouvelle identité.</p>
+    <a href="#histoire">Découvrir notre histoire →</a>
+  </div>
 </div>
 <script>
-window.addEventListener('load',()=>{const p=document.getElementById('transitionPop');const c=document.getElementById('transitionClose');if(!sessionStorage.getItem('mrcTransitionSeen'))setTimeout(()=>p&&p.classList.add('show'),1000);c&&c.addEventListener('click',()=>{p.classList.add('hide');sessionStorage.setItem('mrcTransitionSeen','1')})});
+window.addEventListener('load',()=>{
+  const p=document.getElementById('transitionPop');
+  const b=document.getElementById('transitionBackdrop');
+  const c=document.getElementById('transitionClose');
+  const hide=()=>{p&&p.classList.add('hide');b&&b.classList.remove('show');sessionStorage.setItem('mrcTransitionSeen','1')};
+  if(!sessionStorage.getItem('mrcTransitionSeen'))setTimeout(()=>{p&&p.classList.add('show');b&&b.classList.add('show')},1000);
+  c&&c.addEventListener('click',hide);
+  b&&b.addEventListener('click',hide);
+});
 </script>
 
 <div aria-live="polite" class="cookie-banner" id="cookieBanner" role="dialog"><h3>Vos choix de confidentialité</h3><p>Nous utilisons des témoins essentiels au fonctionnement du site. Les témoins d’analyse facultatifs ne sont activés qu’avec votre consentement.</p><div class="cookie-actions"><button data-cookie-reject>Refuser</button><button data-cookie-customize>Personnaliser</button><button class="primary" data-cookie-accept>Accepter tout</button></div></div>
