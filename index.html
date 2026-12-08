@@ -85,19 +85,39 @@
 
 
 
-<section class="section services services-v4" id="equipe">
+<section class="section team-carousel-section" id="equipe">
   <div class="container">
-    <div class="section-head reveal mrc-team-intro">
-      <span class="eyebrow">Notre équipe</span>
-      <h2>Choisissez la personne qui vous ressemble.</h2>
-      <p>Découvrez notre équipe et choisissez la personne que vous souhaitez rencontrer.</p>
+    <div class="team-carousel-heading">
+      <h2>Notre équipe.</h2>
     </div>
-    <div class="team-grid">
-      <a class="team-card reveal team-card-photo" href="equipe/jennifer.html"><img class="team-photo" src="assets/img/jennifer-salon.webp" alt="Jennifer au salon"/><span class="team-name">Jennifer</span></a>
-      <a class="team-card reveal" href="equipe/conchetta.html"><strong>Conchetta</strong></a>
-      <a class="team-card reveal" href="equipe/lola.html"><strong>Lola</strong></a>
-      <a class="team-card reveal" href="equipe/emilie.html"><strong>Émilie</strong></a>
-      <a class="team-card reveal" href="equipe/maryse.html"><strong>Maryse</strong></a>
+    <div class="team-carousel" data-team-carousel role="region" aria-label="Carrousel de l’équipe">
+      <div class="team-carousel-track" data-team-track>
+        <a class="team-carousel-card team-carousel-photo" href="equipe/jennifer.html" aria-label="Voir le profil de Jennifer">
+          <img src="assets/img/jennifer-salon.webp" alt="Jennifer au salon" loading="lazy"/>
+          <span class="team-carousel-name">Jennifer</span>
+          <span class="team-carousel-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </a>
+        <a class="team-carousel-card team-carousel-empty" href="equipe/conchetta.html" aria-label="Voir le profil de Conchetta">
+          <span class="team-carousel-name">Conchetta</span>
+          <span class="team-carousel-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </a>
+        <a class="team-carousel-card team-carousel-empty" href="equipe/lola.html" aria-label="Voir le profil de Lola">
+          <span class="team-carousel-name">Lola</span>
+          <span class="team-carousel-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </a>
+        <a class="team-carousel-card team-carousel-empty" href="equipe/emilie.html" aria-label="Voir le profil d’Émilie">
+          <span class="team-carousel-name">Émilie</span>
+          <span class="team-carousel-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </a>
+        <a class="team-carousel-card team-carousel-empty" href="equipe/maryse.html" aria-label="Voir le profil de Maryse">
+          <span class="team-carousel-name">Maryse</span>
+          <span class="team-carousel-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </a>
+      </div>
+    </div>
+    <div class="team-carousel-controls" aria-label="Navigation du carrousel">
+      <button type="button" data-team-prev aria-label="Faire défiler vers la gauche" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" data-team-next aria-label="Faire défiler vers la droite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
     </div>
   </div>
 </section>
