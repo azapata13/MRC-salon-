@@ -5,6 +5,9 @@ RewriteEngine On
 RewriteCond %{THE_REQUEST} \s/+index\.(html|php)[?\s] [NC]
 RewriteRule ^index\.(html|php)$ / [R=301,L,NE]
 
-# Redirect legacy .html profile URLs to their clean directory URLs
+# Redirect legacy .html profile URLs to their clean URLs
 RewriteCond %{THE_REQUEST} \s/+equipe/([A-Za-z0-9-]+)\.html[?\s] [NC]
-RewriteRule ^equipe/([A-Za-z0-9-]+)\.html$ /equipe/$1/ [R=301,L,NE]
+RewriteRule ^equipe/([A-Za-z0-9-]+)\.html$ /equipe/$1 [R=301,L,NE]
+
+# Serve /equipe/name directly from that profile's index file
+RewriteRule ^equipe/([A-Za-z0-9-]+)/?$ equipe/$1/index.html [L,NC]
