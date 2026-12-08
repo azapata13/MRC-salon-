@@ -128,7 +128,7 @@
       tile.appendChild(tag);
       tile.addEventListener('animationiteration', event => {
         const lap = Math.round(event.elapsedTime / duration);
-        const next = images[(lap * columns + first) % images.length];
+        const next = images[(lap * columns + first + startOffset) % images.length];
         tile.querySelectorAll('img').forEach(img => { img.src = next.src; });
         tag.textContent = next.label;
       });
@@ -148,6 +148,7 @@
       const visibleLimit = Math.min(sweep, limit);
       const hide = round(((sweep - visibleLimit) / (2 * sweep || 1)) * 100);
       const duration = columns * speed;
+      const startOffset = columns % 2 === 0 ? 1 : 0;
       cutBand.style.perspective = (radius * CAMERA) + 'px';
       cutBand.style.perspectiveOrigin = '50% ' + axis + '%';
       const keyframes = '@keyframes ' + orbitName + '{from{transform:' + turn(radius, -sweep) + '}to{transform:' + turn(radius, sweep) + '}0%,' + hide + '%,' + (100 - hide) + '%,100%{visibility:hidden}' + (hide + 0.001) + '%,' + (100 - hide - 0.001) + '%{visibility:visible}}';
@@ -155,7 +156,7 @@
       cutBand.replaceChildren();
       for (let t = 0; t < columns; t++) {
         const first = columns - 1 - t;
-        cutBand.appendChild(makeTile(images[first % images.length], first, columns, duration, unit, radius, h, width, sweep, visibleLimit, t));
+        cutBand.appendChild(makeTile(images[(first + startOffset) % images.length], first, columns, duration, unit, radius, h, width, sweep, visibleLimit, t, startOffset));
       }
       cutBand.style.opacity = '1';
     };
