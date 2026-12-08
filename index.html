@@ -7,9 +7,9 @@
 <meta name="description" content="MRC Salon — coiffure pour femmes, hommes et enfants au 171 Rue Saint-Charles Ouest, Longueuil. Une histoire qui se poursuit depuis 1991."/>
 <title>MRC Salon | Coiffure à Longueuil</title>
 <link rel="icon" type="image/png" href="assets/img/favicon-mrc.svg?v=20261208a"/>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261208j"/>
+<link rel="stylesheet" href="assets/css/styles.css?v=20261208k"/>
 <script defer src="assets/js/config.js"></script>
-<script defer src="assets/js/main.js?v=49"></script>
+<script defer src="assets/js/main.js?v=50"></script>
 <script defer src="assets/js/velaris.js"></script>
 <style>
 .hero-since{font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(19px,2.2vw,25px)!important;font-weight:400!important;letter-spacing:.04em!important;text-transform:none!important}.hero{background:#000!important}.hero #velaris{opacity:0!important}.hero.hero-webgl-live #velaris{opacity:1!important}
@@ -51,9 +51,9 @@
       <div class="hero-actions">
         <div class="hero-book-label">Choisissez votre univers</div>
         <div class="hero-service-buttons">
-          <a class="hero-service-btn person" href="#equipe">Hommes</a>
-          <a class="hero-service-btn spark" href="#equipe">Femmes</a>
-          <a class="hero-service-btn child" href="#equipe">Enfants</a>
+          <a class="hero-service-btn person" data-team-focus="hommes" href="#equipe">Hommes</a>
+          <a class="hero-service-btn spark" data-team-focus="femmes" href="#equipe">Femmes</a>
+          <a class="hero-service-btn child" data-team-focus="enfants" href="#equipe">Enfants</a>
         </div>
         <div class="hero-staff-buttons" aria-label="Choisir un membre de l’équipe">
           <a class="hero-staff-btn" href="equipe/jennifer.html">Jennifer</a>
@@ -92,24 +92,24 @@
     </div>
     <div class="team-carousel" data-team-carousel role="region" aria-label="Carrousel de l’équipe">
       <div class="team-carousel-track" data-team-track>
-        <a class="team-carousel-card team-carousel-photo" href="equipe/jennifer.html" aria-label="Voir le profil de Jennifer">
+        <a class="team-carousel-card team-carousel-photo" data-team-services="hommes femmes enfants" href="equipe/jennifer.html" aria-label="Voir le profil de Jennifer">
           <img src="assets/img/jennifer-salon.webp" alt="Jennifer au salon" loading="lazy"/>
           <span class="team-carousel-name">Jennifer</span>
           <span class="team-carousel-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </a>
-        <a class="team-carousel-card team-carousel-empty" href="equipe/conchetta.html" aria-label="Voir le profil de Conchetta">
+        <a class="team-carousel-card team-carousel-empty" data-team-services="femmes enfants" href="equipe/conchetta.html" aria-label="Voir le profil de Conchetta">
           <span class="team-carousel-name">Conchetta</span>
           <span class="team-carousel-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </a>
-        <a class="team-carousel-card team-carousel-empty" href="equipe/lola.html" aria-label="Voir le profil de Lola">
+        <a class="team-carousel-card team-carousel-empty" data-team-services="hommes femmes enfants" href="equipe/lola.html" aria-label="Voir le profil de Lola">
           <span class="team-carousel-name">Lola</span>
           <span class="team-carousel-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </a>
-        <a class="team-carousel-card team-carousel-empty" href="equipe/emilie.html" aria-label="Voir le profil d’Émilie">
+        <a class="team-carousel-card team-carousel-empty" data-team-services="hommes enfants" href="equipe/emilie.html" aria-label="Voir le profil d’Émilie">
           <span class="team-carousel-name">Émilie</span>
           <span class="team-carousel-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </a>
-        <a class="team-carousel-card team-carousel-empty" href="equipe/maryse.html" aria-label="Voir le profil de Maryse">
+        <a class="team-carousel-card team-carousel-empty" data-team-services="hommes femmes enfants" href="equipe/maryse.html" aria-label="Voir le profil de Maryse">
           <span class="team-carousel-name">Maryse</span>
           <span class="team-carousel-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </a>
