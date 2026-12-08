@@ -468,3 +468,23 @@ html { scroll-padding-top: 112px; }
  .profile-service-group,.profile-service-group.is-active{grid-template-columns:1fr;gap:14px}
  .profile-service-card{min-height:270px;padding:24px;border-radius:22px}
 }
+
+
+/* Full-width realizations carousel based on the supplied Apple card pattern */
+.cut-portfolio{padding-bottom:104px;background:#fbf8f1}
+.cut-gallery{position:relative;width:100%;overflow:hidden;margin-top:34px}
+.cut-gallery-track{display:flex;gap:22px;width:max-content;padding:0 max(22px,calc((100vw - 1280px)/2)) 12px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.cut-gallery-track::-webkit-scrollbar{display:none}
+.cut-gallery-card{position:relative;isolation:isolate;flex:0 0 clamp(330px,31vw,460px);aspect-ratio:1.3;overflow:hidden;scroll-snap-align:start;background:#e6e1d7}
+.cut-gallery-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s ease}
+.cut-gallery-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.58));pointer-events:none}
+.cut-gallery-label{position:absolute;z-index:1;left:22px;bottom:20px;color:#fff;font-size:13px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+.cut-gallery:hover .cut-gallery-card img{transition-duration:1.7s}
+.cut-gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0 0;color:#656960;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.cut-gallery-arrows{display:flex;gap:10px}
+.cut-gallery-arrows button{width:46px;height:46px;display:grid;place-items:center;border:1px solid #1a231d;border-radius:50%;background:#1a231d;color:#fbf8f1;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s ease}
+.cut-gallery-arrows button:hover{background:transparent;color:#1a231d;transform:scale(1.04)}
+.cut-gallery-arrows button:focus-visible{outline:3px solid #168153;outline-offset:3px}
+.cut-gallery-arrows svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){.cut-gallery-track{gap:14px;padding-inline:13px}.cut-gallery-card{flex-basis:88vw;aspect-ratio:1.3}.cut-gallery-label{left:17px;bottom:16px}.cut-gallery-controls{font-size:10px}.cut-gallery-arrows button{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.cut-gallery-track{scroll-behavior:auto}.cut-gallery-card img{transition:none}}
