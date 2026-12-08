@@ -270,3 +270,6 @@ html { scroll-padding-top: 112px; }
 @media (min-width:901px) and (max-width:1250px){.nav-links{gap:12px;font-size:12px}.brand-mark{width:122px!important}.nav-links .nav-cta{padding-inline:15px}}
 @media (max-width:900px){.brand-mark{width:120px!important;height:56px!important}.nav-links{align-items:flex-start;gap:18px}.nav-links .nav-phone{color:#171717!important;font-size:17px;font-weight:750;margin-top:4px}}
 @media (max-width:620px){.brand-mark{width:106px!important;height:48px!important}.hero-content{padding-top:148px!important;padding-bottom:108px!important}.hero h1{font-size:clamp(44px,13.7vw,60px)!important;line-height:.98!important}.hero-title-line{white-space:nowrap}.team-card-photo{min-height:260px}.team-card-photo .team-name{left:16px;right:16px;bottom:16px;font-size:21px}}
+
+
+.footer-brand img{display:block;width:148px!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;background:transparent!important;border-radius:0!important;box-shadow:none!important}
