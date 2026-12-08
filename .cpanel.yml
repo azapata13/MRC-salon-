@@ -1,0 +1,4 @@
+---
+deployment:
+  tasks:
+    - 'if [ -f DEPLOY_READY ]; then export DEPLOYPATH=/home/jbh77707/mrcsalon.ca; /bin/mkdir -p "$DEPLOYPATH" && /bin/cp -f index.html confidentialite.html conditions.html temoins.html robots.txt sitemap.xml llms.txt "$DEPLOYPATH" && /bin/cp -R assets equipe "$DEPLOYPATH"; else echo "Deployment skipped: production approval marker is absent."; fi'
