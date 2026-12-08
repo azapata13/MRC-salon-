@@ -80,12 +80,12 @@
   const cutBand = cutGallery?.querySelector('[data-cut-band]');
   if (cutGallery && cutBand) {
     const images = [
-      { src: 'assets/img/coupes/coupe-homme-01 .webp?v=20261208-gallery2', alt: 'Coiffure homme, coupe mi-longue de profil', label: 'Homme' },
-      { src: 'assets/img/coupes/coupe-femme-01 .webp?v=20261208-gallery2', alt: 'Cheveux longs ondulés, vue de dos', label: 'Femme' },
-      { src: 'assets/img/coupes/coupe-homme-02 .webp?v=20261208-gallery2', alt: 'Coupe homme dégradée, vue de dos', label: 'Homme' },
-      { src: 'assets/img/coupes/coupe-femme-02 .webp?v=20261208-gallery2', alt: 'Cheveux longs avec mèches blondes, vue de dos', label: 'Femme' },
-      { src: 'assets/img/coupes/coupe-homme-03 .webp?v=20261208-gallery2', alt: 'Coupe homme courte avec volume sur le dessus', label: 'Homme' },
-      { src: 'assets/img/coupes/coupe-femme-03 .webp?v=20261208-gallery2', alt: 'Cheveux longs dégradés, vue de dos', label: 'Femme' }
+      { src: 'assets/img/coupes/coupe-homme-01.webp?v=20261208-gallery2', alt: 'Coiffure homme, coupe mi-longue de profil', label: 'Homme' },
+      { src: 'assets/img/coupes/coupe-femme-01.webp?v=20261208-gallery2', alt: 'Cheveux longs ondulés, vue de dos', label: 'Femme' },
+      { src: 'assets/img/coupes/coupe-homme-02.webp?v=20261208-gallery2', alt: 'Coupe homme dégradée, vue de dos', label: 'Homme' },
+      { src: 'assets/img/coupes/coupe-femme-02.webp?v=20261208-gallery2', alt: 'Cheveux longs avec mèches blondes, vue de dos', label: 'Femme' },
+      { src: 'assets/img/coupes/coupe-homme-03.webp?v=20261208-gallery2', alt: 'Coupe homme courte avec volume sur le dessus', label: 'Homme' },
+      { src: 'assets/img/coupes/coupe-femme-03.webp?v=20261208-gallery2', alt: 'Cheveux longs dégradés, vue de dos', label: 'Femme' }
     ];
     const slides = [...images, ...images];
     const tiles = [];
