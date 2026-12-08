@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Sitemap à mettre à jour lorsque le domaine final sera choisi.
