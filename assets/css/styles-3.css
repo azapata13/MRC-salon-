@@ -204,3 +204,5 @@ html { scroll-padding-top: 112px; }
 
 .profile-about-note{margin-top:22px;color:#676b65;font-size:14px;line-height:1.6}
 .profile-about-note a{color:#111;font-weight:700}
+
+.footer-brand img{width:148px;height:62px;object-fit:cover;object-position:center 51%;border-radius:12px;background:#fbf6eb}
