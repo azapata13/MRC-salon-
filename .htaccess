@@ -1,8 +1,10 @@
+DirectoryIndex index.html
 RewriteEngine On
 
-# Redirect old profile URLs to their clean versions
-RewriteCond %{THE_REQUEST} \s/+equipe/([A-Za-z0-9-]+)\.html[\s?] [NC]
-RewriteRule ^equipe/([A-Za-z0-9-]+)\.html$ /equipe/$1 [R=301,L,NE]
+# Keep the homepage at the domain root
+RewriteCond %{THE_REQUEST} \s/+index\.(html|php)[?\s] [NC]
+RewriteRule ^index\.(html|php)$ / [R=301,L,NE]
 
-# Serve the existing static profile file without exposing the .html extension
-RewriteRule ^equipe/([A-Za-z0-9-]+)/?$ equipe/$1.html [L,NC]
+# Redirect legacy .html profile URLs to their clean directory URLs
+RewriteCond %{THE_REQUEST} \s/+equipe/([A-Za-z0-9-]+)\.html[?\s] [NC]
+RewriteRule ^equipe/([A-Za-z0-9-]+)\.html$ /equipe/$1/ [R=301,L,NE]
