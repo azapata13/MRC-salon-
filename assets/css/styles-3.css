@@ -503,3 +503,27 @@ body.team-profile-page .site-header .menu-btn span{background:#171717!important}
 .profile-service-card.is-coming-soon .profile-service-card-category,.profile-service-card.is-coming-soon .profile-service-card-note{color:#536557}
 .profile-service-card.is-coming-soon .profile-service-card-meta strong{font-size:16px;letter-spacing:.02em;text-transform:uppercase;color:#176d47}
 .profile-service-coming-label{margin-top:auto;color:#176d47;font-size:13px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+
+
+/* Keep the MRC artwork clean and the team navigation fixed, centered, and readable */
+.brand-mark,.brand-mark::before,.brand-mark::after{background:transparent!important;border:0!important;box-shadow:none!important}
+.brand-mark img.brand-logo{background:transparent!important;mix-blend-mode:multiply}
+.site-header.scrolled .brand-mark{background:transparent!important;border:0!important;box-shadow:none!important}
+body.team-profile-page .site-header{position:fixed!important;inset:0 0 auto!important;background:rgba(251,248,242,.98)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(18,28,20,.12);color:#171717!important}
+body.team-profile-page .site-header .brand-logo-white{opacity:0!important}
+body.team-profile-page .site-header .brand-logo-black{opacity:1!important}
+body.team-profile-page .site-header .nav-links a{color:#171717!important;opacity:1!important}
+body.team-profile-page .site-header .menu-btn span{background:#171717!important}
+@media(min-width:901px){
+ body.team-profile-page .nav{justify-content:center!important}
+ body.team-profile-page .brand{position:absolute;left:max(24px,calc((100vw - 1400px)/2))}
+ body.team-profile-page .nav-links{justify-content:center!important;margin:0 auto!important;gap:clamp(16px,2.2vw,32px)!important}
+}
+.nav-links a:not(.nav-cta):not(.language-toggle){position:relative;transition:opacity .2s ease,transform .2s ease}
+.nav-links a:not(.nav-cta):not(.language-toggle)::after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:currentColor;transition:right .25s ease}
+.nav-links a:not(.nav-cta):not(.language-toggle):hover{opacity:1;transform:translateY(-1px)}
+.nav-links a:not(.nav-cta):not(.language-toggle):hover::after{right:0}
+.language-toggle{min-width:40px;height:34px;padding:0 10px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:12px;font-weight:750;letter-spacing:.08em;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s ease}
+.language-toggle:hover,.language-toggle:focus-visible{background:#0a7649;color:#fff;transform:translateY(-1px)}
+body.team-profile-page .language-toggle{color:#171717}
+body.team-profile-page .language-toggle:hover{color:#fff}
