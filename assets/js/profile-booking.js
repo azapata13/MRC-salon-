@@ -58,6 +58,9 @@
       ]
     }
   };
+  if (profile === "jennifer") {
+    catalog.femmes.services.push(["femme-extensions", "Extensions capillaires", "Bientôt disponible", "", "Le service d’extensions capillaires arrive bientôt."]);
+  }
 
   const links = window.MRCSALON_CONFIG?.squareServiceUrls || {};
   const categories = staff.categories;
@@ -77,14 +80,14 @@
       const action = href
         ? '<a class="profile-service-action" href="' + href + '" target="_blank" rel="noopener">Réserver ce service <span aria-hidden="true">→</span></a>'
         : '<button class="profile-service-action" type="button" disabled title="Lien Square à ajouter">Réserver ce service <span aria-hidden="true">→</span></button>';
-      return '<article class="profile-service-card"><span class="profile-service-card-category">' + category.label + '</span><h3>' + name + '</h3>' + (note ? '<p class="profile-service-card-note">' + note + '</p>' : '') + '<div class="profile-service-card-meta"><strong>' + price + '</strong><span>' + duration + '</span></div>' + action + '</article>';
+      return '<article class="profile-service-card' + (id === "femme-extensions" ? ' is-coming-soon' : '') + '"><span class="profile-service-card-category">' + category.label + '</span><h3>' + name + '</h3>' + (note ? '<p class="profile-service-card-note">' + note + '</p>' : '') + (duration ? '<div class="profile-service-card-meta"><strong>' + price + '</strong><span>' + duration + '</span></div>' : '<div class="profile-service-card-meta"><strong>' + price + '</strong></div>') + (id === "femme-extensions" ? '<span class="profile-service-coming-label">À venir</span>' : action) + '</article>';
     }).join("");
     return '<section class="profile-service-group' + (index === 0 ? ' is-active' : '') + '" data-profile-service-group="' + key + '" aria-label="Services pour ' + category.label.toLowerCase() + '">' + cards + '</section>';
   }).join("");
 
   const heading = document.createElement("div");
   heading.className = "profile-booking-heading";
-  heading.innerHTML = '<span class="eyebrow">Services</span><h2>Choisissez votre service.</h2>';
+  heading.innerHTML = '<h3 class="profile-booking-title">Services</h3><p class="profile-booking-tax-note">Taxes incluses dans les prix affichés.</p>';
   mount.append(nav, heading, sections);
 
   nav.addEventListener("click", event => {
