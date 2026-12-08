@@ -116,55 +116,65 @@
     });
   }
 
-  // Simple full-photo carousel: six original images, alternating women and men.
+  // Full-width, drag-free Apple-style photo carousel.
   const cutGallery = document.querySelector('[data-cut-gallery]');
-  const cutBand = cutGallery?.querySelector('[data-cut-band]');
-  if (cutGallery && cutBand) {
+  const cutTrack = cutGallery?.querySelector('[data-cut-track]');
+  if (cutGallery && cutTrack) {
     const images = [
-      { src: 'assets/img/coupes/coupe-homme-01.webp?v=20261208-gallery2', alt: 'Coiffure homme, coupe mi-longue de profil', label: 'Homme' },
-      { src: 'assets/img/coupes/coupe-femme-01.webp?v=20261208-gallery2', alt: 'Cheveux longs ondulés, vue de dos', label: 'Femme' },
-      { src: 'assets/img/coupes/coupe-homme-02.webp?v=20261208-gallery2', alt: 'Coupe homme dégradée, vue de dos', label: 'Homme' },
-      { src: 'assets/img/coupes/coupe-femme-02.webp?v=20261208-gallery2', alt: 'Cheveux longs avec mèches blondes, vue de dos', label: 'Femme' },
-      { src: 'assets/img/coupes/coupe-homme-03.webp?v=20261208-gallery2', alt: 'Coupe homme courte avec volume sur le dessus', label: 'Homme' },
-      { src: 'assets/img/coupes/coupe-femme-03.webp?v=20261208-gallery2', alt: 'Cheveux longs dégradés, vue de dos', label: 'Femme' }
+      { src: 'assets/img/coupes/coupe-homme-01.webp?v=20261208-gallery3', alt: 'Coiffure homme, coupe mi-longue de profil', label: 'Homme' },
+      { src: 'assets/img/coupes/coupe-femme-01.webp?v=20261208-gallery3', alt: 'Cheveux longs ondulés, vue de dos', label: 'Femme' },
+      { src: 'assets/img/coupes/coupe-homme-02.webp?v=20261208-gallery3', alt: 'Coupe homme dégradée, vue de dos', label: 'Homme' },
+      { src: 'assets/img/coupes/coupe-femme-02.webp?v=20261208-gallery3', alt: 'Cheveux longs avec mèches blondes, vue de dos', label: 'Femme' },
+      { src: 'assets/img/coupes/coupe-homme-03.webp?v=20261208-gallery3', alt: 'Coupe homme courte avec volume sur le dessus', label: 'Homme' },
+      { src: 'assets/img/coupes/coupe-femme-03.webp?v=20261208-gallery3', alt: 'Cheveux longs dégradés, vue de dos', label: 'Femme' }
     ];
-    const slides = [...images, ...images];
-    const tiles = [];
-    const renderCutGallery = () => {
-      const height = cutGallery.clientHeight;
-      if (!height) return;
-      tiles.forEach(({ tile, image }) => {
-        const aspect = image.naturalWidth && image.naturalHeight ? image.naturalWidth / image.naturalHeight : 1;
-        tile.style.width = Math.round(height * aspect) + 'px';
-      });
-    };
-    slides.forEach((item, index) => {
-      const tile = document.createElement('div');
-      tile.className = 'cut-gallery-tile';
-      if (index >= images.length) tile.setAttribute('aria-hidden', 'true');
+    const addCard = (item, duplicate = false) => {
+      const card = document.createElement('article');
+      card.className = 'cut-gallery-card';
+      if (duplicate) card.setAttribute('aria-hidden', 'true');
       const image = document.createElement('img');
       image.src = item.src;
-      image.alt = '';
-      image.loading = 'eager';
+      image.alt = duplicate ? '' : item.alt;
+      image.loading = 'lazy';
       image.decoding = 'async';
       image.draggable = false;
       const label = document.createElement('span');
-      label.className = 'cut-slide-tag';
+      label.className = 'cut-gallery-label';
       label.textContent = item.label;
-      tile.append(image, label);
-      cutBand.appendChild(tile);
-      tiles.push({ tile, image });
-    });
-    if ('ResizeObserver' in window) {
-      const observer = new ResizeObserver(renderCutGallery);
-      observer.observe(cutGallery);
-    } else {
-      window.addEventListener('resize', renderCutGallery, { passive: true });
+      card.append(image, label);
+      cutTrack.appendChild(card);
+    };
+    images.forEach(item => addCard(item));
+    images.forEach(item => addCard(item, true));
+
+    const step = direction => {
+      const card = cutTrack.querySelector('.cut-gallery-card');
+      if (!card) return;
+      const gap = parseFloat(getComputedStyle(cutTrack).columnGap) || 20;
+      if (direction < 0 && cutTrack.scrollLeft < card.getBoundingClientRect().width + gap) {
+        cutTrack.scrollLeft += cutTrack.scrollWidth / 2;
+      }
+      cutTrack.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: 'smooth' });
+    };
+    cutGallery.querySelector('[data-cut-prev]')?.addEventListener('click', () => step(-1));
+    cutGallery.querySelector('[data-cut-next]')?.addEventListener('click', () => step(1));
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reducedMotion) {
+      let previous = performance.now();
+      const animate = now => {
+        const elapsed = Math.min(now - previous, 40);
+        previous = now;
+        if (cutGallery.getBoundingClientRect().bottom > 0 && cutGallery.getBoundingClientRect().top < innerHeight) {
+          const speed = cutGallery.matches(':hover') ? 5 : 17;
+          cutTrack.scrollLeft += speed * elapsed / 1000;
+          const loopWidth = cutTrack.scrollWidth / 2;
+          if (loopWidth > 0 && cutTrack.scrollLeft >= loopWidth) cutTrack.scrollLeft -= loopWidth;
+        }
+        requestAnimationFrame(animate);
+      };
+      requestAnimationFrame(animate);
     }
-    tiles.forEach(({ image }) => image.addEventListener('load', renderCutGallery, { once: true }));
-    cutGallery.addEventListener('pointerenter', () => cutGallery.classList.add('is-hovered'));
-    cutGallery.addEventListener('pointerleave', () => cutGallery.classList.remove('is-hovered'));
-    renderCutGallery();
   }
 
   const banner = document.getElementById('cookieBanner');
