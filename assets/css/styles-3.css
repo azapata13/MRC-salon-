@@ -570,3 +570,8 @@ body.team-profile-page .brand-logo-black{mix-blend-mode:multiply!important}
 .brand-mark img.brand-logo{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
 @media(max-width:980px){.brand-mark{width:105px!important;height:41px!important}}
 @media(max-width:620px){.brand-mark{width:95px!important;height:37px!important}}
+/* Navigation scrolls away with the page; logo artwork has no backing tile */
+.site-header{position:static!important;top:auto!important;left:auto!important;right:auto!important;inset:auto!important;z-index:auto!important}
+body.team-profile-page .site-header{position:static!important;top:auto!important;left:auto!important;right:auto!important;inset:auto!important}
+.brand-mark,.brand-mark::before,.brand-mark::after{background:transparent!important;border:0!important;box-shadow:none!important}
+.brand-mark img.brand-logo{background:transparent!important;box-shadow:none!important;mix-blend-mode:normal!important;object-fit:contain!important}
