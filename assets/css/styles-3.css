@@ -527,3 +527,6 @@ body.team-profile-page .site-header .menu-btn span{background:#171717!important}
 .language-toggle:hover,.language-toggle:focus-visible{background:#0a7649;color:#fff;transform:translateY(-1px)}
 body.team-profile-page .language-toggle{color:#171717}
 body.team-profile-page .language-toggle:hover{color:#fff}
+
+.brand-logo-white{mix-blend-mode:normal!important}
+.brand-logo-black{mix-blend-mode:multiply!important}
