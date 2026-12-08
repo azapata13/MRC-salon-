@@ -104,7 +104,7 @@
       const image = document.createElement('img');
       image.src = item.src;
       image.alt = '';
-      image.loading = index < 3 ? 'eager' : 'lazy';
+      image.loading = 'eager';
       image.decoding = 'async';
       image.draggable = false;
       const label = document.createElement('span');
