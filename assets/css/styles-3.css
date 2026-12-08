@@ -564,3 +564,9 @@ body.team-profile-page .site-header .brand-logo-white{opacity:0!important}
 body.team-profile-page .site-header .brand-logo-black{opacity:1!important}
 body.team-profile-page .brand-logo-black{mix-blend-mode:multiply!important}
 .footer-brand img{mix-blend-mode:screen}
+/* Final sticky navigation and logo treatment */
+.site-header{position:fixed!important;top:0!important;inset-inline:0!important;z-index:5000!important}
+.brand-mark{width:121px!important;height:46px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.brand-mark img.brand-logo{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+@media(max-width:980px){.brand-mark{width:105px!important;height:41px!important}}
+@media(max-width:620px){.brand-mark{width:95px!important;height:37px!important}}
