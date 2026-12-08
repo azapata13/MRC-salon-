@@ -22,8 +22,7 @@
     "Service":"Service","Choisir un service":"Choose a service","Coiffeuse":"Stylist",
     "Coupe homme":"Men’s haircut","Coupe femme":"Women’s haircut","Coupe enfant":"Children’s haircut",
     "Coloration / mèches":"Color / highlights","Autre service / question":"Other service / question",
-    "Téléphone *":"Phone *","Courriel *":"Email *"
-
+    "Téléphone *":"Phone *","Courriel *":"Email *",
     "Taxes incluses dans les prix affichés.":"Taxes are included in the displayed prices.",
     "Vous avez une question? Choisissez d’abord un service et ouvrez sa réservation. Dans la fenêtre Square, utilisez « Envoyer un message » pour écrire directement à Jenny avant de confirmer votre rendez-vous.":"Have a question? Choose a service and open its booking page. In Square, select “Send a message” to contact Jenny directly before confirming your appointment.",
     "Coupe":"Haircut","Barbe":"Beard trim","Coupe + barbe":"Haircut + beard",
@@ -31,32 +30,43 @@
     "Coupe cheveux longs et épais + mise en plis":"Cut for long, thick hair + blow-dry",
     "Mise en plis":"Blow-dry","Enfant":"Child haircut","Réserver ce service":"Book this service",
     "Extensions capillaires":"Hair extensions","Bientôt disponible":"Coming soon",
-    "Réserver avec la première disponibilité":"Book the first available time"
+    "Réserver avec la première disponibilité":"Book the first available time",
+    "Au cœur du Vieux-Longueuil.":"In the heart of Old Longueuil.",
+    "La confiance bâtie au fil des années.":"Trust built over the years.",
+    "Avis Google":"Google reviews",
+    "Les avis Google de Maryse Racine Coiffure seront intégrés ici à la fiche Google Business de MRC Salon.":"Google reviews for Maryse Racine Coiffure will appear here from the MRC Salon Business Profile."
   };
-  const reverse = Object.fromEntries(Object.entries(pairs).map(([fr,en])=>[en,fr]));
+  function translatedText(original, lang) {
+    if (lang !== "en") return original;
+    const match = original.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    if (!match) return original;
+    const key = match[2];
+    return match[1] + (pairs[key] || key) + match[3];
+  }
   function apply(lang) {
     document.documentElement.lang = lang;
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-      const fr = el.getAttribute("data-i18n");
-      el.textContent = lang === "en" ? (pairs[fr] || fr) : fr;
-    });
-    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-    while(walker.nextNode()){
-      const n=walker.currentNode;
-      if(!n.__mrcOriginal) n.__mrcOriginal=n.nodeValue;
-      const original=n.__mrcOriginal, key=original.trim();
-      const translated=lang==="en"?(pairs[key]||key):(reverse[key]||key);
-      if(translated!==key) n.nodeValue=original.replace(key,translated);
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const parent = node.parentElement;
+      if (!parent || parent.closest("script,style,noscript")) continue;
+      if (!Object.prototype.hasOwnProperty.call(node, "__mrcFrench")) node.__mrcFrench = node.nodeValue;
+      node.nodeValue = translatedText(node.__mrcFrench, lang);
     }
-    document.querySelectorAll("[data-language-toggle]").forEach(b=>{
-      b.textContent=lang==="en"?"FR":"EN";
-      b.setAttribute("aria-label",lang==="en"?"Passer en français":"Switch to English");
+    document.querySelectorAll("[data-language-toggle]").forEach(button => {
+      button.textContent = lang === "en" ? "FR" : "EN";
+      button.setAttribute("aria-label", lang === "en" ? "Passer en français" : "Switch to English");
     });
-    localStorage.setItem("mrcsalonLanguage",lang);
+    try { localStorage.setItem("mrcsalonLanguage", lang); } catch (_) {}
   }
-  const init=()=>{
-    apply(localStorage.getItem("mrcsalonLanguage")==="en"?"en":"fr");
-    document.querySelectorAll("[data-language-toggle]").forEach(b=>b.addEventListener("click",()=>apply(document.documentElement.lang==="fr"?"en":"fr")));
-  };
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+  function init() {
+    let saved = "fr";
+    try { saved = localStorage.getItem("mrcsalonLanguage") === "en" ? "en" : "fr"; } catch (_) {}
+    apply(saved);
+    document.querySelectorAll("[data-language-toggle]").forEach(button => {
+      button.addEventListener("click", () => apply(document.documentElement.lang === "fr" ? "en" : "fr"));
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
 })();
