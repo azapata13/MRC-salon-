@@ -1,4 +1,24 @@
 (() => {
+  const configureGeneralBooking = () => {
+    const button = document.querySelector("[data-general-square-booking]");
+    const url = window.MRCSALON_CONFIG?.squareBookingUrl;
+    if (!button || !url || url === "#" || !/^https:\/\//i.test(url)) return;
+    const link = document.createElement("a");
+    link.className = button.className;
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.innerHTML = button.innerHTML;
+    button.replaceWith(link);
+    const note = document.getElementById("generalBookingNote");
+    if (note) note.hidden = true;
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", configureGeneralBooking, { once: true });
+  } else {
+    configureGeneralBooking();
+  }
+
   const mount = document.querySelector("[data-profile-booking]");
   if (!mount) return;
 
