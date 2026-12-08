@@ -7,7 +7,7 @@
 <meta name="description" content="MRC Salon — coiffure pour femmes, hommes et enfants au 171 Rue Saint-Charles Ouest, Longueuil. Une histoire qui se poursuit depuis 1991."/>
 <title>MRC Salon | Coiffure à Longueuil</title>
 <link rel="icon" href="assets/img/mrc-logo.webp"/>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261208b"/>
+<link rel="stylesheet" href="assets/css/styles.css?v=20261208c"/>
 <script defer src="assets/js/config.js"></script>
 <script defer src="assets/js/main.js?v=44"></script>
 <script defer src="assets/js/velaris.js"></script>
@@ -162,8 +162,8 @@
 
 <div class="transition-pop" id="transitionPop" role="status" aria-live="polite">
   <button class="transition-close" id="transitionClose" aria-label="Fermer" type="button">×</button>
-  <div class="transition-logo"><img src="assets/img/mrc-logo.webp" alt="MRC Salon"/></div>
-  <div><strong>Maryse Racine Coiffure devient MRC Salon</strong><p>Même équipe, même savoir-faire et le même accueil chaleureux, avec une nouvelle identité.</p><a href="#histoire">Découvrir notre histoire →</a></div>
+  <div class="transition-logos"><img class="legacy-logo" src="assets/img/maryse-racine-logo.webp" alt="Logo Maryse Racine Coiffure & Boutique"/><span class="transition-arrow" aria-hidden="true">↓</span><img class="new-logo" src="assets/img/mrc-logo.webp" alt="MRC Salon"/></div>
+  <div class="transition-copy"><span class="eyebrow">Une nouvelle identité</span><strong>Maryse Racine Coiffure devient MRC Salon</strong><p>Même équipe, même savoir-faire et le même accueil chaleureux, avec une nouvelle identité.</p><a href="#histoire">Découvrir notre histoire →</a></div>
 </div>
 <script>
 window.addEventListener('load',()=>{const p=document.getElementById('transitionPop');const c=document.getElementById('transitionClose');if(!sessionStorage.getItem('mrcTransitionSeen'))setTimeout(()=>p&&p.classList.add('show'),1000);c&&c.addEventListener('click',()=>{p.classList.add('hide');sessionStorage.setItem('mrcTransitionSeen','1')})});
