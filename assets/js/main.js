@@ -75,6 +75,47 @@
 
 
 
+  // Team card carousel controls and service-based spotlight from the hero.
+  const teamCarousel = document.querySelector('[data-team-carousel]');
+  const teamTrack = teamCarousel?.querySelector('[data-team-track]');
+  const teamSection = document.getElementById('equipe');
+  if (teamCarousel && teamTrack) {
+    const prev = teamSection.querySelector('[data-team-prev]');
+    const next = teamSection.querySelector('[data-team-next]');
+    const cards = [...teamTrack.querySelectorAll('[data-team-services]')];
+    const updateTeamControls = () => {
+      const maxScroll = teamTrack.scrollWidth - teamTrack.clientWidth;
+      if (prev) prev.disabled = teamTrack.scrollLeft <= 2;
+      if (next) next.disabled = teamTrack.scrollLeft >= maxScroll - 2;
+    };
+    const scrollTeam = direction => {
+      const card = teamTrack.querySelector('.team-carousel-card');
+      const style = getComputedStyle(teamTrack);
+      const gap = parseFloat(style.columnGap || style.gap) || 0;
+      const amount = card ? card.getBoundingClientRect().width + gap : teamTrack.clientWidth * .8;
+      teamTrack.scrollBy({ left: direction * amount, behavior: 'smooth' });
+    };
+    prev?.addEventListener('click', () => scrollTeam(-1));
+    next?.addEventListener('click', () => scrollTeam(1));
+    teamTrack.addEventListener('scroll', updateTeamControls, { passive: true });
+    window.addEventListener('resize', updateTeamControls, { passive: true });
+    updateTeamControls();
+
+    document.querySelectorAll('[data-team-focus]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        const service = link.dataset.teamFocus;
+        teamSection.classList.add('has-service-focus');
+        teamSection.dataset.activeService = service;
+        cards.forEach(card => {
+          const services = (card.dataset.teamServices || '').split(/\\s+/);
+          card.classList.toggle('is-highlighted', services.includes(service));
+        });
+        teamSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
   // Simple full-photo carousel: six original images, alternating women and men.
   const cutGallery = document.querySelector('[data-cut-gallery]');
   const cutBand = cutGallery?.querySelector('[data-cut-band]');
