@@ -7,7 +7,7 @@
 <meta name="description" content="MRC Salon — coiffure pour femmes, hommes et enfants au 171 Rue Saint-Charles Ouest, Longueuil. Une histoire qui se poursuit depuis 1991."/>
 <title>MRC Salon | Coiffure à Longueuil</title>
 <link rel="icon" type="image/png" href="assets/img/favicon-mrc.svg?v=20261208a"/>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261208s"/>
+<link rel="stylesheet" href="assets/css/styles.css?v=20261208t"/>
 <script defer src="assets/js/config.js"></script>
 <script defer src="assets/js/main.js?v=51"></script>
 <script defer src="assets/js/profile-booking.js?v=4"></script>
@@ -139,10 +139,25 @@
   </div>
 </section>
 
-<section class="section location" id="adresse">
-  <div class="container location-grid">
-    <div class="location-copy reveal"><span class="eyebrow">Adresse</span><h2>Au cœur du Vieux-Longueuil.</h2><p>171 Rue Saint-Charles O, Longueuil, QC J4H 1C8.</p><button class="btn btn-outline" data-map-open type="button">Obtenir l’itinéraire</button></div>
-    <div class="location-card reveal"><span class="card-type">MRC Salon</span><strong>171 Rue Saint-Charles O</strong><p>Longueuil, Québec<br/>J4H 1C8</p><p><a href="tel:+14504422323">(450) 442-2323</a></p></div>
+<section class="section location location-rework" id="adresse">
+  <div class="container">
+    <div class="location-head reveal">
+      <span class="eyebrow">Nous trouver</span>
+      <h2>Au cœur du Vieux-Longueuil.</h2>
+      <p>MRC Salon est situé directement sur la rue Saint-Charles Ouest, dans un secteur facile d’accès à pied ou en voiture.</p>
+    </div>
+    <div class="location-showcase">
+      <article class="location-info reveal">
+        <h3>171 Rue Saint-Charles O</h3>
+        <p class="location-address">Longueuil, QC J4H 1C8</p>
+        <div class="location-detail"><span aria-hidden="true" class="location-detail-icon">P</span><p>Stationnement : rue St-Alexandre (gratuit) · rue St-Charles Ouest, entre Grant et Charlotte (payant).</p></div>
+        <div class="location-detail"><span aria-hidden="true" class="location-detail-icon">⌖</span><p>Sur la rue Saint-Charles, au cœur du Vieux-Longueuil.</p></div>
+        <a class="location-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=171+Rue+Saint-Charles+O+Longueuil+QC+J4H+1C8" target="_blank" rel="noopener">Ouvrir dans Google Maps <span aria-hidden="true">↗</span></a>
+      </article>
+      <div class="location-map reveal">
+        <iframe title="Carte de MRC Salon, 171 Rue Saint-Charles O, Longueuil" src="https://maps.google.com/maps?q=171%20Rue%20Saint-Charles%20O%2C%20Longueuil%2C%20QC%20J4H%201C8&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -154,8 +169,9 @@
       <input name="_template" type="hidden" value="table"/>
       <input name="_captcha" type="hidden" value="false"/>
       <div class="field"><label for="name">Nom</label><input autocomplete="name" id="name" name="name" required/></div>
-      <div class="field"><label for="phone">Téléphone</label><input autocomplete="tel" id="phone" name="phone"/></div>
-      <div class="field"><label for="email">Courriel</label><input autocomplete="email" id="email" name="email" required type="email"/></div>
+      <div class="field"><label for="phone">Téléphone *</label><input autocomplete="tel" id="phone" name="phone" required aria-required="true"/></div>
+      <div class="field"><label for="email">Courriel *</label><input autocomplete="email" id="email" name="email" required aria-required="true" type="email"/></div>
+      <div class="field"><label for="service">Service *</label><select id="service" name="service" required><option value="">Choisir un service</option><option>Coupe homme</option><option>Coupe femme</option><option>Coupe enfant</option><option>Coupe + mise en plis</option><option>Coloration / mèches</option><option>Autre service / question</option></select></div>
       <div class="field"><label for="personne">Coiffeuse</label><select id="personne" name="personne"><option value="">Choisir</option><option>Jennifer</option><option>Conchetta</option><option>Lola</option><option>Émilie</option><option>Maryse</option></select></div>
       <div class="field full"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
       <div class="form-note">Pour réserver, les boutons de services ouvriront Square lorsque les liens seront configurés.</div>
