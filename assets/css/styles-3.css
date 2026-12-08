@@ -211,24 +211,24 @@ html { scroll-padding-top: 112px; }
 .site-header.scrolled .menu-btn span{background:#171717!important}
 
 
-/* Centered brand transition modal */
-.transition-pop{position:fixed;inset:50% auto auto 50%;right:auto;bottom:auto;z-index:120;width:min(680px,calc(100vw - 32px));grid-template-columns:minmax(150px,.72fr) minmax(0,1.28fr);gap:28px;align-items:center;padding:30px;background:#fbf6eb;border:1px solid rgba(0,0,0,.12);border-radius:24px;opacity:0;transform:translate(-50%,calc(-50% + 18px));pointer-events:none;transition:opacity .3s ease,transform .3s ease}
-.transition-pop::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(14,13,11,.58);backdrop-filter:blur(3px);opacity:0;transition:opacity .3s ease}
+/* Large centered transition modal with prominent original logo */
+.transition-backdrop{position:fixed;inset:0;z-index:9000;background:rgba(14,13,11,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease}
+.transition-backdrop.show{opacity:1;visibility:visible;pointer-events:auto}
+.transition-pop{position:fixed;inset:50% auto auto 50%;z-index:9001;width:min(620px,calc(100vw - 32px));aspect-ratio:1/1;max-height:calc(100dvh - 32px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;overflow:auto;padding:38px;background:#fff5eb;color:#151515;border:1px solid rgba(0,0,0,.12);border-radius:26px;box-shadow:0 30px 100px rgba(0,0,0,.3);opacity:0;transform:translate(-50%,calc(-50% + 18px));pointer-events:none;transition:opacity .3s ease,transform .3s ease}
 .transition-pop.show{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
-.transition-pop.show::before{opacity:1}
-.transition-logos{display:flex;flex-direction:column;align-items:center;gap:8px}
-.transition-logos img{display:block;max-width:100%;object-fit:contain}
-.transition-logos .legacy-logo{width:100%;height:120px;background:#fff;border-radius:10px}
-.transition-logos .new-logo{width:96px;height:96px;background:#fbf6eb;border-radius:12px}
-.transition-arrow{font-size:20px;color:#817c70;line-height:1}
-.transition-copy{padding-right:12px}
-.transition-copy .eyebrow{display:block;margin-bottom:9px}
-.transition-copy strong{display:block;font-size:clamp(19px,2.4vw,25px);line-height:1.22}
-.transition-copy p{font-size:15px;line-height:1.55;margin:10px 0 14px}
-.transition-pop .transition-close{top:10px;right:13px;font-size:27px;color:#151515}
-@media(max-width:560px){.transition-pop{grid-template-columns:1fr;gap:14px;padding:28px 24px 22px;max-height:calc(100dvh - 32px);overflow:auto;text-align:center}.transition-logos{display:grid;grid-template-columns:1fr auto 74px;gap:8px}.transition-logos .legacy-logo{height:74px}.transition-logos .new-logo{width:74px;height:74px}.transition-copy{padding:0}.transition-copy .eyebrow{margin-bottom:5px}.transition-copy p{font-size:14px}.transition-pop::before{background:rgba(14,13,11,.62)}}
-
-
+.transition-logos{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.transition-logos img{display:block;object-fit:contain}
+.transition-logos .legacy-logo{width:min(360px,86%);height:190px;background:#fff;border-radius:12px;padding:8px}
+.transition-logos .new-logo{width:72px;height:72px;background:#fff5eb;border-radius:10px}
+.transition-arrow{font-size:19px;color:#817c70;line-height:1}
+.transition-copy{width:100%;max-width:460px;text-align:center}
+.transition-copy .eyebrow{display:block;margin:0 0 8px}
+.transition-copy h2{font-size:clamp(22px,3vw,30px);line-height:1.18;margin:0 auto 10px}
+.transition-copy p{font-size:15px;line-height:1.55;margin:0 auto 12px;color:#56534d}
+.transition-copy a{font-size:14px;font-weight:700;color:#151515}
+.transition-pop .transition-close{position:absolute;top:12px;right:15px;border:0;background:transparent;font-size:28px;line-height:1;color:#151515;cursor:pointer}
+@media(max-width:560px){.transition-pop{width:min(420px,calc(100vw - 24px));gap:13px;padding:32px 22px 22px;border-radius:22px}.transition-logos{gap:6px}.transition-logos .legacy-logo{width:min(290px,88%);height:145px}.transition-logos .new-logo{width:58px;height:58px}.transition-copy .eyebrow{margin-bottom:5px}.transition-copy h2{font-size:22px}.transition-copy p{font-size:14px}.transition-pop .transition-close{top:8px;right:11px}}
+@media(max-height:650px){.transition-pop{aspect-ratio:auto;min-height:0;gap:10px;padding:25px;overflow-y:auto}.transition-logos .legacy-logo{height:120px}.transition-logos .new-logo{width:48px;height:48px}}
 /* Haircut inspiration gallery */
 .cut-portfolio{background:#fbf8f1}
 .cut-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
