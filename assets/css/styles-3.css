@@ -346,3 +346,81 @@ html { scroll-padding-top: 112px; }
   .cut-gallery-controls{font-size:10px!important}
 }
 @media(prefers-reduced-motion:reduce){.cut-gallery-band{animation:none!important;transform:none!important}}
+
+/* Team carousel inspired by the supplied AppleCardCarousel component */
+.team-carousel-section{
+  background:#000!important;color:#fff!important;padding:96px 0 54px!important;overflow:hidden
+}
+.team-carousel-heading{margin:0 0 28px}
+.team-carousel-heading h2{
+  margin:0;color:#fff;font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  font-size:clamp(36px,4.3vw,58px);line-height:1.04;font-weight:550;letter-spacing:-.045em
+}
+.team-carousel{position:relative;width:100%}
+.team-carousel-track{
+  display:flex;gap:20px;width:100%;overflow-x:auto;overflow-y:visible;padding:8px 2px 14px;
+  scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;scroll-snap-type:x proximity;
+  overscroll-behavior-x:contain
+}
+.team-carousel-track::-webkit-scrollbar{display:none}
+.team-carousel-card{
+  position:relative;display:block;isolation:isolate;flex:0 0 clamp(270px,28vw,350px);
+  height:clamp(380px,42vw,480px);overflow:hidden;scroll-snap-align:start;
+  background:#131815;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease
+}
+.team-carousel-card:hover,.team-carousel-card:focus-visible{transform:scale(1.015);box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.team-carousel-photo img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 33%;
+  transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .45s ease
+}
+.team-carousel-photo::after{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.06) 18%,transparent 40%,rgba(0,0,0,.78) 100%);
+  pointer-events:none
+}
+.team-carousel-photo:hover img,.team-carousel-photo:focus-visible img{transform:scale(1.055);filter:brightness(.84)}
+.team-carousel-empty{
+  background:radial-gradient(ellipse at 80% 14%,rgba(255,255,255,.09),transparent 45%),linear-gradient(145deg,#1b211d,#0b0e0c)
+}
+.team-carousel-empty::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.28))
+}
+.team-carousel-name{
+  position:absolute;z-index:1;left:24px;right:74px;bottom:24px;
+  color:#fff;font-size:clamp(24px,2.5vw,34px);font-weight:650;line-height:1.05;letter-spacing:-.035em
+}
+.team-carousel-open{
+  position:absolute;z-index:2;right:20px;bottom:20px;width:44px;height:44px;display:grid;place-items:center;
+  border-radius:50%;background:#fff;color:#101310;transition:transform .3s ease,background .2s ease
+}
+.team-carousel-open svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.team-carousel-card:hover .team-carousel-open,.team-carousel-card:focus-visible .team-carousel-open{transform:rotate(45deg);background:#f1eee7}
+.team-carousel-card.is-highlighted{
+  border-color:#72ff9d;box-shadow:0 0 0 2px #72ff9d,0 0 15px rgba(68,255,130,.78),0 0 35px rgba(68,255,130,.42)
+}
+.team-carousel-card.is-highlighted .team-carousel-open{color:#062411}
+.team-carousel-controls{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.team-carousel-controls button{
+  width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.25);
+  border-radius:50%;background:transparent;color:#fff;cursor:pointer;transition:background .2s ease,border-color .2s ease,opacity .2s ease
+}
+.team-carousel-controls button:hover:not(:disabled){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55)}
+.team-carousel-controls button:disabled{opacity:.34;cursor:default}
+.team-carousel-controls svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.team-carousel-controls button:focus-visible,.team-carousel-card:focus-visible{outline:2px solid #9bffb7;outline-offset:4px}
+.team-carousel-section.has-service-focus .team-carousel-card:not(.is-highlighted){opacity:.62;filter:saturate(.72)}
+@media(max-width:640px){
+  .team-carousel-section{padding:72px 0 40px!important}
+  .team-carousel-heading{margin-bottom:20px}
+  .team-carousel-track{gap:14px;padding-right:20px}
+  .team-carousel-card{flex-basis:82vw;height:clamp(350px,112vw,440px);border-radius:18px}
+  .team-carousel-name{left:18px;bottom:18px;right:68px;font-size:27px}
+  .team-carousel-open{right:14px;bottom:14px;width:42px;height:42px}
+  .team-carousel-controls{margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .team-carousel-track{scroll-behavior:auto}
+  .team-carousel-card,.team-carousel-photo img,.team-carousel-open{transition:none}
+}
