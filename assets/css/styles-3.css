@@ -168,3 +168,36 @@ html { scroll-padding-top: 112px; }
 .mrc-placeholder-panel{display:flex;flex-direction:column;justify-content:center;gap:12px}.mrc-placeholder-panel h3{font-size:30px;margin:0}.mrc-placeholder-panel p{color:#6b6e67}.mrc-placeholder-panel .btn{width:max-content;pointer-events:none;opacity:.72}
 .transition-pop{position:fixed;right:22px;bottom:22px;z-index:80;width:min(440px,calc(100vw - 32px));display:grid;grid-template-columns:92px 1fr;gap:16px;padding:18px 20px;background:#f8f2e5;color:#111;border:1px solid rgba(0,0,0,.12);box-shadow:0 24px 80px rgba(0,0,0,.22);border-radius:20px;opacity:0;transform:translateY(18px);pointer-events:none;transition:.35s ease}.transition-pop.show{opacity:1;transform:none;pointer-events:auto}.transition-logo img{width:100%;height:auto}.transition-pop strong{font-size:17px}.transition-pop p{font-size:14px;line-height:1.45;margin:6px 0}.transition-pop a{font-size:13px;font-weight:700;color:#111}.transition-close{position:absolute;top:8px;right:10px;border:0;background:transparent;font-size:22px;cursor:pointer}.transition-pop.hide{display:none}
 @media(max-width:980px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.team-grid{grid-template-columns:1fr}.hero-staff-buttons{gap:8px}.hero-staff-btn{padding:9px 12px;font-size:13px}.transition-pop{grid-template-columns:70px 1fr;right:16px;bottom:16px}}
+
+/* MRC Salon identity and centered team navigation */
+.brand-mark{width:142px;height:64px;overflow:hidden;border-radius:14px;padding:0;background:#fbf6eb;display:flex;align-items:center;justify-content:center}
+.brand-mark img.brand-logo{width:100%;height:100%;max-height:none;object-fit:cover;object-position:center 51%;transform:none}
+.hero-actions{display:flex;flex-direction:column;align-items:center}
+.hero-staff-buttons{justify-content:center;gap:12px;margin:20px auto 0;width:min(760px,94vw)}
+.hero-staff-btn{min-width:112px;padding:13px 20px;font-size:16px;border-radius:14px}
+.hero-phone{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 0;padding:12px 18px;color:#f9f5eb;text-decoration:none;border:1px solid rgba(249,245,235,.35);border-radius:999px;font-size:15px}
+.hero-phone strong{font-size:17px}
+.hero-address-wrap.hero-address-bottom{position:static;transform:none;opacity:1;margin:14px auto 0;display:flex;align-items:center}
+.hero-address{color:#f9f5eb}
+.team-grid{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}
+.team-card{min-height:0;justify-content:center;align-items:center;text-align:center;padding:15px;border-radius:22px}
+.team-card strong{font-size:clamp(22px,2.1vw,30px);margin:0}
+.team-card-photo{padding:0 0 18px;overflow:hidden}
+.team-card-photo .team-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:54% 33%;border-radius:22px 22px 0 0;margin-bottom:18px}
+@media(max-width:980px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-staff-buttons{max-width:620px}}
+@media(max-width:640px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.team-card{padding:16px 10px}.team-card strong{font-size:21px}.team-card-photo{padding:0 0 16px}.hero-staff-buttons{gap:8px}.hero-staff-btn{min-width:calc(50% - 8px);padding:13px 10px;font-size:15px}.hero-address-wrap.hero-address-bottom{padding:0 14px}.hero-address{font-size:12px}}
+.profile-page{padding-top:142px}
+.profile-hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,76px);align-items:center}
+.profile-portrait{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:54% 34%;border-radius:30px;background:#f4efe4}
+.profile-title h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.055em;margin:0 0 26px}
+.profile-book{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:#111;color:#fbf6eb;text-decoration:none;padding:18px 28px;border-radius:999px;font-size:17px;font-weight:700;box-shadow:0 14px 36px rgba(0,0,0,.16);transition:transform .2s,background .2s}
+.profile-book:hover{transform:translateY(-2px);background:#32302a}
+.profile-about{margin-top:70px;max-width:850px}
+.profile-about p{font-size:18px;line-height:1.75;color:#5e625d}
+.profile-services{margin-top:60px;padding-top:38px;border-top:1px solid rgba(20,20,20,.14)}
+.profile-services h2{font-size:clamp(30px,4vw,46px);margin:0 0 25px}
+.profile-service-row{display:flex;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid rgba(20,20,20,.12);max-width:700px}
+.profile-service-icon{width:28px;height:28px;flex:0 0 auto;stroke:#171717;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.profile-service-name{font-size:18px;font-weight:600;flex:1}.profile-service-price{font-size:18px;font-weight:700}
+.profile-back{display:inline-block;margin:42px 0;color:#333}
+@media(max-width:760px){.profile-page{padding-top:112px}.profile-hero{grid-template-columns:1fr}.profile-portrait{max-height:430px}.profile-title{order:-1}.profile-about{margin-top:48px}.profile-about p{font-size:16px}}
