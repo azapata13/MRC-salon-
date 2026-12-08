@@ -282,3 +282,27 @@ html { scroll-padding-top: 112px; }
 
 
 .footer-brand img{display:block;width:148px!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;background:transparent!important;border-radius:0!important;box-shadow:none!important}
+
+/* Responsive hero: keep the fixed header clear and let small screens scroll naturally. */
+.hero-content{align-items:center}
+@media(max-width:900px){
+  .hero{height:auto!important;min-height:100svh!important}
+  .hero-content{height:auto!important;min-height:100svh!important;justify-content:flex-start!important;padding:128px 20px 28px!important}
+  .hero-copy{width:100%;max-width:720px}
+  .hero-address-bottom{position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;width:100%!important;margin:18px auto 0!important}
+}
+@media(max-width:620px){
+  .hero-content{min-height:100svh!important;padding:122px 18px 24px!important}
+  .hero h1{font-size:clamp(42px,12.6vw,58px)!important;line-height:1.02!important}
+  .hero-title-line{white-space:normal!important}
+  .hero-text{max-width:38ch;margin-top:18px!important;font-size:15px!important;line-height:1.5!important}
+  .hero-actions{margin-top:22px!important}
+  .hero-service-buttons{gap:8px}
+  .hero-service-btn{min-height:44px;padding:0 15px;font-size:13px}
+  .hero-staff-buttons{gap:8px}
+  .hero-staff-btn{min-height:44px;padding-inline:15px}
+  .hero-address{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-height:740px) and (max-width:900px){
+  .hero-content{padding-top:112px!important}
+}
