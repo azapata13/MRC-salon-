@@ -21,6 +21,9 @@ Dernière mise à jour : 8 décembre 2026
 - Motion/animations Jenncut conservés dans la base JS/WebGL.
 
 ## À compléter avant mise en ligne
+### Identité visuelle
+- Remplacer le SVG temporaire du dépôt par les fichiers finaux du logo MRC fournis (versions noir/blanc) avant production.
+
 ### Contenu
 - Photos finales de chaque membre de l'équipe.
 - Bio courte de Jennifer.
