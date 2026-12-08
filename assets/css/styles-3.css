@@ -424,3 +424,15 @@ html { scroll-padding-top: 112px; }
   .team-carousel-track{scroll-behavior:auto}
   .team-carousel-card,.team-carousel-photo img,.team-carousel-open{transition:none}
 }
+
+
+/* CTA unique du hero et présentation verticale de l’équipe sur mobile */
+.hero-team-cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:58px;margin:22px 0 8px;padding:0 30px;border:1px solid #f5f1e8;border-radius:999px;background:#f5f1e8;color:#101310;font-size:17px;font-weight:700;text-decoration:none;transition:background .2s ease,color .2s ease,transform .2s ease}
+.hero-team-cta:hover,.hero-team-cta:focus-visible{background:transparent;color:#f5f1e8;transform:translateY(-2px)}
+.hero-team-cta span{font-size:20px;line-height:1}
+@media(max-width:640px){
+  .team-carousel{overflow:visible!important}
+  .team-carousel-track{display:flex!important;flex-direction:column!important;overflow:visible!important;gap:18px!important;padding:0!important;scroll-snap-type:none!important}
+  .team-carousel-card{flex:0 0 auto!important;width:100%!important;height:clamp(360px,112vw,460px)!important;scroll-snap-align:none!important}
+  .team-carousel-controls{display:none!important}
+}
