@@ -206,3 +206,6 @@ html { scroll-padding-top: 112px; }
 .profile-about-note a{color:#111;font-weight:700}
 
 .footer-brand img{width:148px;height:62px;object-fit:cover;object-position:center 51%;border-radius:12px;background:#fbf6eb}
+
+.site-header.scrolled .nav-links a:not(.nav-cta){color:#171717!important;opacity:1!important}
+.site-header.scrolled .menu-btn span{background:#171717!important}
