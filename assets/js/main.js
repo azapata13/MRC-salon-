@@ -96,7 +96,7 @@
     const deg = rad => rad * 180 / Math.PI;
     const round = n => Number(n.toFixed(4));
     const turn = (radius, angle) => 'translateZ(' + radius + 'px) rotateY(' + angle + 'deg) translateZ(-' + radius + 'px)';
-    const makeTile = (image, first, columns, duration, unit, radius, h, width, sweep, limit, t) => {
+    const makeTile = (image, first, columns, duration, unit, radius, h, width, sweep, limit, t, startOffset) => {
       const tile = document.createElement('div');
       tile.className = 'cut-gallery-tile';
       tile.style.left = (width / 2 - (aspect * h) / 2) + 'px';
