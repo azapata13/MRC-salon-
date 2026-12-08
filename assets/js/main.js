@@ -108,7 +108,7 @@
         teamSection.classList.add('has-service-focus');
         teamSection.dataset.activeService = service;
         cards.forEach(card => {
-          const services = (card.dataset.teamServices || '').split(/\\s+/);
+          const services = (card.dataset.teamServices || '').split(/\s+/);
           card.classList.toggle('is-highlighted', services.includes(service));
         });
         teamSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
