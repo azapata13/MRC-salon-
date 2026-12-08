@@ -306,3 +306,43 @@ html { scroll-padding-top: 112px; }
 @media(max-height:740px) and (max-width:900px){
   .hero-content{padding-top:112px!important}
 }
+
+/* Clear, full-image horizontal portfolio carousel */
+.cut-gallery-stage{
+  height:clamp(320px,40vw,460px)!important;min-height:0!important;max-height:none!important;
+  margin-top:30px!important;overflow:hidden!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;container-type:normal!important
+}
+.cut-gallery-band{
+  position:absolute!important;inset:0 auto 0 0!important;display:flex!important;align-items:stretch!important;
+  gap:18px!important;width:max-content!important;height:100%!important;padding:0!important;overflow:visible!important;
+  opacity:1!important;pointer-events:none!important;mask-image:none!important;-webkit-mask-image:none!important;
+  perspective:none!important;animation:mrcPhotoCarousel 42s linear infinite!important
+}
+.cut-gallery-stage.is-hovered .cut-gallery-band{animation-duration:84s!important}
+.cut-gallery-tile{
+  position:relative!important;inset:auto!important;top:auto!important;left:auto!important;flex:0 0 auto!important;
+  height:100%!important;min-width:0!important;overflow:hidden!important;transform:none!important;
+  transform-style:flat!important;will-change:auto!important;background:transparent!important
+}
+.cut-gallery-tile>img{
+  position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;object-fit:cover!important;object-position:center!important;user-select:none!important;
+  -webkit-user-drag:none!important
+}
+.cut-slide-tag{
+  left:0!important;right:0!important;bottom:0!important;padding:34px 20px 17px!important;border:0!important;
+  border-radius:0!important;background:linear-gradient(transparent,rgba(0,0,0,.58))!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;font-size:12px!important;
+  letter-spacing:.16em!important;text-align:left!important
+}
+.cut-gallery-controls{justify-content:flex-start!important;margin-top:14px!important}
+.cut-gallery-controls button{display:none!important}
+@keyframes mrcPhotoCarousel{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 9px))}}
+@media(max-width:760px){
+  .cut-gallery-stage{height:clamp(250px,calc((100vw - 56px)/1.08),420px)!important}
+  .cut-gallery-band{gap:12px!important;animation-duration:48s!important}
+  .cut-gallery-stage.is-hovered .cut-gallery-band{animation-duration:96s!important}
+  .cut-gallery-controls{font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){.cut-gallery-band{animation:none!important;transform:none!important}}
