@@ -237,3 +237,36 @@ html { scroll-padding-top: 112px; }
 .cut-gallery figure:hover img{transform:scale(1.035)}
 @media(max-width:760px){.cut-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cut-gallery figure{border-radius:14px}}
 @media(max-width:460px){.cut-gallery{gap:8px}.cut-gallery figure{border-radius:11px}}
+
+
+/* Header, hero and stylist-card polish */
+.site-header{z-index:5000}
+.brand-mark{position:relative;width:150px!important;height:68px!important;overflow:visible!important;border-radius:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;display:block!important;flex:0 0 auto}
+.brand-mark img.brand-logo{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;transition:opacity .2s ease;transform:none!important}
+.brand-logo-white{opacity:1!important}
+.brand-logo-black{opacity:0!important}
+.site-header.scrolled .brand-logo-white{opacity:0!important}
+.site-header.scrolled .brand-logo-black{opacity:1!important}
+.site-header.scrolled .brand-mark{background:transparent!important;box-shadow:none!important}
+.nav-links{align-items:center;gap:clamp(12px,1.6vw,28px);white-space:nowrap;z-index:5001}
+.nav-links .nav-phone{color:#fff!important;font-weight:700;text-decoration:none;letter-spacing:.01em}
+.site-header.scrolled .nav-links .nav-phone{color:#171717!important}
+.nav-links .nav-phone:hover{opacity:.72}
+.hero{isolation:isolate}
+.hero-content{position:relative;z-index:1;padding-top:180px!important}
+.hero-copy{position:relative;z-index:1}
+.hero h1{max-width:760px;margin-inline:auto;font-size:clamp(52px,6.2vw,88px)!important;line-height:.98!important}
+.hero-title-line{display:block;white-space:nowrap}
+.hero-text{max-width:680px;margin-inline:auto}
+.hero-staff-btn{background:#fff!important;border:1px solid #fff!important;color:#111!important;transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease}
+.hero-staff-btn:hover,.hero-staff-btn:focus-visible{background:transparent!important;border-color:rgba(255,255,255,.82)!important;color:#fff!important;transform:translateY(-2px)}
+.team-card-photo{position:relative;display:block;min-height:320px;padding:0!important;overflow:hidden;border-radius:22px;background:#111}
+.team-card-photo .team-photo{position:absolute;inset:0;display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:54% 33%;border-radius:inherit;margin:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .45s ease}
+.team-card-photo::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(0,0,0,0) 34%,rgba(0,0,0,.68) 100%);opacity:.78;transition:opacity .35s ease}
+.team-card-photo:hover .team-photo,.team-card-photo:focus-visible .team-photo{transform:scale(1.075);filter:brightness(.82)}
+.team-card-photo:hover::after,.team-card-photo:focus-visible::after{opacity:1}
+.team-card-photo .team-name{position:absolute;z-index:1;left:22px;right:22px;bottom:22px;color:#fff;font-size:clamp(22px,2.1vw,30px);font-weight:700;line-height:1.1;text-align:left;text-shadow:0 2px 16px rgba(0,0,0,.35)}
+.team-card-photo:hover .team-name,.team-card-photo:focus-visible .team-name{transform:translateY(-3px)}
+@media (min-width:901px) and (max-width:1250px){.nav-links{gap:12px;font-size:12px}.brand-mark{width:122px!important}.nav-links .nav-cta{padding-inline:15px}}
+@media (max-width:900px){.brand-mark{width:120px!important;height:56px!important}.nav-links{align-items:flex-start;gap:18px}.nav-links .nav-phone{color:#171717!important;font-size:17px;font-weight:750;margin-top:4px}}
+@media (max-width:620px){.brand-mark{width:106px!important;height:48px!important}.hero-content{padding-top:148px!important;padding-bottom:108px!important}.hero h1{font-size:clamp(44px,13.7vw,60px)!important;line-height:.98!important}.hero-title-line{white-space:nowrap}.team-card-photo{min-height:260px}.team-card-photo .team-name{left:16px;right:16px;bottom:16px;font-size:21px}}
