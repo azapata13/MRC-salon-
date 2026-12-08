@@ -229,14 +229,23 @@ html { scroll-padding-top: 112px; }
 .transition-pop .transition-close{position:absolute;top:12px;right:15px;border:0;background:transparent;font-size:28px;line-height:1;color:#151515;cursor:pointer}
 @media(max-width:560px){.transition-pop{width:min(420px,calc(100vw - 24px));gap:13px;padding:32px 22px 22px;border-radius:22px}.transition-logos{gap:6px}.transition-logos .legacy-logo{width:min(290px,88%);height:145px}.transition-logos .new-logo{width:58px;height:58px}.transition-copy .eyebrow{margin-bottom:5px}.transition-copy h2{font-size:22px}.transition-copy p{font-size:14px}.transition-pop .transition-close{top:8px;right:11px}}
 @media(max-height:650px){.transition-pop{aspect-ratio:auto;min-height:0;gap:10px;padding:25px;overflow-y:auto}.transition-logos .legacy-logo{height:120px}.transition-logos .new-logo{width:48px;height:48px}}
-/* Haircut inspiration gallery */
+/* TiltedGridHero-inspired carousel, adapted to the static site */
 .cut-portfolio{background:#fbf8f1}
-.cut-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
-.cut-gallery figure{margin:0;overflow:hidden;border-radius:18px;background:#eee9df;aspect-ratio:1/1.12}
-.cut-gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
-.cut-gallery figure:hover img{transform:scale(1.035)}
-@media(max-width:760px){.cut-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cut-gallery figure{border-radius:14px}}
-@media(max-width:460px){.cut-gallery{gap:8px}.cut-gallery figure{border-radius:11px}}
+.cut-gallery-stage{position:relative;isolation:isolate;width:100%;height:460px;min-height:360px;max-height:520px;margin-top:36px;overflow:hidden;border:1px solid rgba(22,31,24,.08);border-radius:30px;background:linear-gradient(135deg,#f7f2e8,#eee8dc);box-shadow:0 22px 55px rgba(33,37,29,.08);container-type:size}
+.cut-gallery-band{position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .5s ease;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.cut-gallery-tile{position:absolute;transform-style:preserve-3d;will-change:transform}
+.cut-gallery-slice{position:absolute;top:0;overflow:hidden;background:#ded8cc}
+.cut-gallery-slice img{position:absolute;top:0;max-width:none;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.cut-slide-tag{position:absolute;z-index:3;left:12px;bottom:12px;padding:8px 12px;border:1px solid rgba(255,255,255,.26);border-radius:999px;background:rgba(10,18,13,.7);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);color:#fff;font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.cut-gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 2px 0;color:#656960;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.cut-gallery-controls button{min-height:42px;padding:0 17px;border:1px solid #18221a;border-radius:999px;background:#18221a;color:#fbf8f1;font:inherit;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s ease}
+.cut-gallery-controls button:hover{background:transparent;color:#18221a;transform:translateY(-1px)}
+.cut-gallery-controls button:focus-visible{outline:3px solid #8b9b82;outline-offset:3px}
+.cut-gallery-stage.is-paused .cut-gallery-tile{animation-play-state:paused!important}
+.cut-gallery-a11y{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:760px){.cut-gallery-stage{height:88vw;min-height:340px;max-height:440px;border-radius:22px}.cut-gallery-controls{font-size:10px}}
+@media(max-width:460px){.cut-gallery-stage{height:96vw;min-height:320px;border-radius:18px}.cut-gallery-controls{align-items:flex-start;gap:10px}.cut-gallery-controls button{min-height:38px;padding:0 13px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.cut-gallery-band{transition:none}.cut-gallery-tile{animation-play-state:paused!important}.cut-gallery-controls button{display:none}}
 
 
 /* Header, hero and stylist-card polish */
