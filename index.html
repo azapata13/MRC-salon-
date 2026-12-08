@@ -7,9 +7,9 @@
 <meta name="description" content="MRC Salon — coiffure pour femmes, hommes et enfants au 171 Rue Saint-Charles Ouest, Longueuil. Une histoire qui se poursuit depuis 1991."/>
 <title>MRC Salon | Coiffure à Longueuil</title>
 <link rel="icon" type="image/png" href="assets/img/favicon-mrc.png?v=20261208"/>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261208g"/>
+<link rel="stylesheet" href="assets/css/styles.css?v=20261208h"/>
 <script defer src="assets/js/config.js"></script>
-<script defer src="assets/js/main.js?v=44"></script>
+<script defer src="assets/js/main.js?v=45"></script>
 <script defer src="assets/js/velaris.js"></script>
 <style>
 .hero{background:#000!important}.hero #velaris{opacity:0!important}.hero.hero-webgl-live #velaris{opacity:1!important}
@@ -88,16 +88,24 @@
 <section class="section cut-portfolio" id="coupes">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Quelques inspirations</span>
+      <span class="eyebrow">Nos réalisations</span>
       <h2>Des coupes, des styles, une même attention.</h2>
+      <p>Hommes et femmes, en alternance.</p>
     </div>
-    <div class="cut-gallery">
-      <figure><img src="assets/img/coupes/coupe-femme-01.webp" alt="Cheveux longs avec ondulations blondes, vue de dos" loading="lazy"/></figure>
-      <figure><img src="assets/img/coupes/coupe-femme-02.webp" alt="Cheveux longs ondulés, vue de dos" loading="lazy"/></figure>
-      <figure><img src="assets/img/coupes/coupe-femme-03.webp" alt="Cheveux longs dégradés, vue de dos" loading="lazy"/></figure>
-      <figure><img src="assets/img/coupes/coupe-homme-01.webp" alt="Coupe homme mi-longue, vue de profil" loading="lazy"/></figure>
-      <figure><img src="assets/img/coupes/coupe-homme-02.webp" alt="Coupe homme dégradée, vue de dos" loading="lazy"/></figure>
-      <figure><img src="assets/img/coupes/coupe-homme-03.webp" alt="Coupe homme courte avec volume sur le dessus, vue de profil" loading="lazy"/></figure>
+    <div class="cut-gallery-stage" data-cut-gallery role="region" aria-label="Carrousel des réalisations">
+      <div class="cut-gallery-band" data-cut-band aria-hidden="true"></div>
+      <ul class="cut-gallery-a11y">
+        <li>Homme — coupe mi-longue, vue de profil.</li>
+        <li>Femme — cheveux longs avec ondulations blondes, vue de dos.</li>
+        <li>Homme — coupe dégradée, vue de dos.</li>
+        <li>Femme — cheveux longs ondulés, vue de dos.</li>
+        <li>Homme — coupe courte avec volume sur le dessus, vue de profil.</li>
+        <li>Femme — cheveux longs dégradés, vue de dos.</li>
+      </ul>
+    </div>
+    <div class="cut-gallery-controls">
+      <span>Réalisations homme · femme</span>
+      <button type="button" data-cut-pause aria-pressed="false">Mettre en pause</button>
     </div>
   </div>
 </section>
