@@ -436,3 +436,35 @@ html { scroll-padding-top: 112px; }
   .team-carousel-card{flex:0 0 auto!important;width:100%!important;height:clamp(360px,112vw,460px)!important;scroll-snap-align:none!important}
   .team-carousel-controls{display:none!important}
 }
+
+/* Booking UX */
+.team-any-booking{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin:24px 0 12px}
+.team-any-booking-button{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px;border:1px solid #f5f1e8;border-radius:999px;background:#f5f1e8;color:#111;font:inherit;font-weight:700}
+.team-any-booking-button:disabled{opacity:.72;cursor:not-allowed}
+.team-any-booking p{margin:0;color:rgba(255,255,255,.58);font-size:12px}
+.profile-category-nav{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 42px}
+.profile-category-button{min-height:48px;padding:0 24px;border:1px solid #d9d8ce;border-radius:999px;background:transparent;color:#171a17;font:inherit;font-weight:700;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.profile-category-button:hover,.profile-category-button.is-active{background:#08794d;border-color:#08794d;color:#fff}
+.profile-booking-heading{margin:0 0 24px}
+.profile-booking-heading h2{margin:8px 0 0;font-size:clamp(30px,4vw,46px);letter-spacing:-.035em}
+.profile-service-group{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.profile-service-group.is-active{display:grid}
+.profile-service-card{min-height:320px;display:flex;flex-direction:column;align-items:flex-start;padding:28px;border:1px solid rgba(255,255,255,.15);border-radius:26px;background:radial-gradient(ellipse at 15% 0%,rgba(44,126,90,.56),transparent 55%),linear-gradient(145deg,#063c2c,#06271f);color:#f8f5ed;box-shadow:0 18px 50px rgba(3,40,27,.08)}
+.profile-service-card-category{margin-bottom:auto;color:rgba(255,255,255,.68);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.profile-service-card h3{margin:30px 0 8px;font-size:clamp(22px,2vw,30px);line-height:1.1;letter-spacing:-.03em}
+.profile-service-card-note{margin:0 0 14px;color:rgba(255,255,255,.68)}
+.profile-service-card-meta{display:flex;align-items:center;gap:12px;margin:12px 0 24px}
+.profile-service-card-meta strong{font-size:22px}
+.profile-service-card-meta span{padding:7px 12px;border:1px solid rgba(255,255,255,.36);border-radius:999px;color:rgba(255,255,255,.7);font-size:13px}
+.profile-service-action{margin-top:auto;padding:0;border:0;background:none;color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.profile-service-action span{margin-left:4px}
+.profile-service-action:disabled{opacity:.55;cursor:default}
+@media(max-width:900px){.profile-service-group{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .team-any-booking{align-items:stretch}
+ .team-any-booking-button{justify-content:center}
+ .profile-category-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 34px}
+ .profile-category-button{padding:0 10px;min-height:46px;font-size:14px}
+ .profile-service-group,.profile-service-group.is-active{grid-template-columns:1fr;gap:14px}
+ .profile-service-card{min-height:270px;padding:24px;border-radius:22px}
+}
