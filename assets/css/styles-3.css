@@ -488,3 +488,18 @@ html { scroll-padding-top: 112px; }
 .cut-gallery-arrows svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:700px){.cut-gallery-track{gap:14px;padding-inline:13px}.cut-gallery-card{flex-basis:88vw;aspect-ratio:1.3}.cut-gallery-label{left:17px;bottom:16px}.cut-gallery-controls{font-size:10px}.cut-gallery-arrows button{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){.cut-gallery-track{scroll-behavior:auto}.cut-gallery-card img{transition:none}}
+
+
+/* Team profile: fixed, high-contrast navigation and clear service heading */
+body.team-profile-page .site-header{position:fixed!important;inset:0 0 auto!important;background:rgba(251,248,242,.97)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(18,28,20,.12);color:#171717!important}
+body.team-profile-page .site-header .brand-logo-white{opacity:0!important}
+body.team-profile-page .site-header .brand-logo-black{opacity:1!important}
+body.team-profile-page .site-header .nav-links a{color:#171717!important;opacity:1!important}
+body.team-profile-page .site-header .menu-btn span{background:#171717!important}
+.profile-booking-heading{margin:0 0 24px}
+.profile-booking-title{margin:0!important;color:#171717!important;font-size:clamp(28px,3vw,36px)!important;font-weight:700!important;line-height:1.15;letter-spacing:-.025em}
+.profile-booking-tax-note{margin:7px 0 0!important;color:#77796f;font-size:12px;line-height:1.45}
+.profile-service-card.is-coming-soon{background:linear-gradient(145deg,#dfe9dc,#cbd8ca);border-color:#c0cfbf;color:#102319}
+.profile-service-card.is-coming-soon .profile-service-card-category,.profile-service-card.is-coming-soon .profile-service-card-note{color:#536557}
+.profile-service-card.is-coming-soon .profile-service-card-meta strong{font-size:16px;letter-spacing:.02em;text-transform:uppercase;color:#176d47}
+.profile-service-coming-label{margin-top:auto;color:#176d47;font-size:13px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
