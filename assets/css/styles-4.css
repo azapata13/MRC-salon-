@@ -117,3 +117,6 @@ html:has(#equipe:target) .site-header .brand-logo-white{opacity:1!important}
 .profile-service-group[data-profile-service-group="enfants"] .profile-service-card::after{--service-glow:79,151,91}
 @keyframes profileColorSweep{0%{opacity:.28;transform:translate3d(-32%,-5%,0) scale(.78)}50%{opacity:.8}100%{opacity:.48;transform:translate3d(32%,5%,0) scale(1.18)}}
 @media(prefers-reduced-motion:reduce){.profile-service-card::after{animation:none!important}}
+
+/* Keep the team anchor full-viewport so the next pale section stays below the screen. */
+html:has(#equipe:target) #equipe{min-height:100vh!important;min-height:100svh!important;background:#000!important}
