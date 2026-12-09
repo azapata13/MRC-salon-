@@ -103,3 +103,17 @@ html:has(#equipe:target) .site-header .brand-logo-white{opacity:1!important}
 .profile-service-group[data-profile-service-group="femmes"] .profile-service-card .profile-service-icon,.profile-service-group[data-profile-service-group="enfants"] .profile-service-card .profile-service-icon{background:rgba(255,255,255,.42)!important}
 @keyframes profileServiceColorFlow{0%{opacity:.22;transform:translate3d(-12%,-5%,0) scale(.92)}50%{opacity:.5}100%{opacity:.34;transform:translate3d(12%,6%,0) scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.profile-service-card::after{animation:none!important}}
+
+/* Women service colors now follow the reference; visible color moves inside each card. */
+.profile-service-card::after{inset:-42%;background:radial-gradient(ellipse at 50% 50%,rgba(var(--service-glow),.82),rgba(var(--service-glow),.42) 24%,transparent 58%);filter:blur(25px);opacity:.64;transform:translate3d(-28%,-3%,0) scale(.82);animation:profileColorSweep 7s ease-in-out infinite alternate!important}
+.profile-service-card:nth-of-type(2)::after{animation-delay:-1.5s!important}.profile-service-card:nth-of-type(3)::after{animation-delay:-3s!important}.profile-service-card:nth-of-type(4)::after{animation-delay:-4.5s!important}.profile-service-card:nth-of-type(5)::after{animation-delay:-2s!important}
+.profile-service-group[data-profile-service-group="femmes"] .profile-service-card:nth-of-type(1){--card-a:#efe7d8;--card-b:#e3d7c3;--card-fg:#202820;--card-muted:rgba(32,40,32,.68);--card-border:rgba(32,40,32,.13);--service-glow:196,151,99}
+.profile-service-group[data-profile-service-group="femmes"] .profile-service-card:nth-of-type(2){--card-a:#e3e7dc;--card-b:#cfd7ca;--card-fg:#202820;--card-muted:rgba(32,40,32,.68);--card-border:rgba(32,40,32,.13);--service-glow:112,151,111}
+.profile-service-group[data-profile-service-group="femmes"] .profile-service-card:nth-of-type(3){--card-a:#e9e6dc;--card-b:#d8d8cd;--card-fg:#202820;--card-muted:rgba(32,40,32,.68);--card-border:rgba(32,40,32,.13);--service-glow:153,146,120}
+.profile-service-group[data-profile-service-group="femmes"] .profile-service-card:nth-of-type(4){--card-a:#e1e6db;--card-b:#ccd5c8;--card-fg:#202820;--card-muted:rgba(32,40,32,.68);--card-border:rgba(32,40,32,.13);--service-glow:105,148,112}
+.profile-service-group[data-profile-service-group="femmes"] .profile-service-card:nth-of-type(5){--card-a:#111713;--card-b:#063824;--card-fg:#f8f5ed;--card-muted:rgba(248,245,237,.72);--card-border:rgba(255,255,255,.15);--service-glow:25,141,82}
+.profile-service-group[data-profile-service-group="femmes"] .profile-service-card:nth-of-type(5) .profile-service-icon{color:#f8f5ed!important;border-color:rgba(255,255,255,.5)!important;background:rgba(255,255,255,.055)!important}
+.profile-service-group[data-profile-service-group="enfants"] .profile-service-card{--card-a:#e5eee1;--card-b:#cedfc9;--card-fg:#1d2821;--card-muted:rgba(29,40,33,.68);--card-border:rgba(29,40,33,.14);--service-glow:101,151,106}
+.profile-service-group[data-profile-service-group="enfants"] .profile-service-card::after{--service-glow:79,151,91}
+@keyframes profileColorSweep{0%{opacity:.28;transform:translate3d(-32%,-5%,0) scale(.78)}50%{opacity:.8}100%{opacity:.48;transform:translate3d(32%,5%,0) scale(1.18)}}
+@media(prefers-reduced-motion:reduce){.profile-service-card::after{animation:none!important}}
