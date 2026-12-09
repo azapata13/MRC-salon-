@@ -8,11 +8,13 @@
 <title>MRC Salon | Coiffure à Longueuil</title>
 <link rel="icon" type="image/png" href="assets/img/favicon-mrc.svg?v=20261208a"/>
 <link rel="stylesheet" href="assets/css/styles.css?v=20261209g"/>
+<link rel="stylesheet" href="assets/css/curved-lens-carousel.css?v=20261209a"/>
 <script defer src="assets/js/config.js"></script>
 <script defer src="assets/js/main.js?v=51"></script>
 <script defer src="assets/js/profile-booking.js?v=4"></script>
 <script defer src="assets/js/language-toggle.js?v=5"></script>
 <script defer src="assets/js/velaris.js"></script>
+<script defer src="assets/js/curved-lens-carousel.js?v=20261209a"></script>
 <style>
 .hero-since{font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(19px,2.2vw,25px)!important;font-weight:400!important;letter-spacing:.04em!important;text-transform:none!important}.hero{background:#000!important}.hero #velaris{opacity:0!important}.hero.hero-webgl-live #velaris{opacity:1!important}
 .mrc-history-copy{max-width:760px}.mrc-history-copy p{font-size:clamp(17px,2vw,20px);line-height:1.72;color:#555b55}.mrc-history-copy p+p{margin-top:18px}
@@ -195,15 +197,19 @@ body.home-page .site-header .menu-btn span{background:#fbf6eb!important}
       <p>Hommes et femmes, en alternance.</p>
     </div>
   </div>
-  <div class="cut-gallery" data-cut-gallery role="region" aria-label="Carrousel des réalisations">
-    <div class="cut-gallery-track" data-cut-track></div>
-  </div>
-  <div class="container">
-    <div class="cut-gallery-controls">
-      <span>Réalisations homme · femme</span>
-      <div class="cut-gallery-arrows">
-        <button type="button" data-cut-prev aria-label="Image précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-        <button type="button" data-cut-next aria-label="Image suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  <div class="clc-root" data-curved-lens-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Carrousel des réalisations">
+    <div class="clc-glow" aria-hidden="true"></div>
+    <canvas class="clc-canvas" aria-hidden="true"></canvas>
+    <img class="clc-fallback" alt="" hidden/>
+    <div class="clc-grain" aria-hidden="true"></div>
+    <div class="clc-top"><b data-clc-heading>Nos réalisations</b><span data-clc-explore>Glissez pour explorer</span></div>
+    <div class="clc-copy" data-clc-copy aria-live="polite"></div>
+    <div class="clc-ctl">
+      <span class="clc-count" data-clc-count>01 <i>/ 06</i></span>
+      <span class="clc-bar" aria-hidden="true"><span data-clc-progress></span></span>
+      <div class="clc-btns">
+        <button type="button" class="clc-btn" data-clc-prev aria-label="Image précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="clc-btn" data-clc-next aria-label="Image suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
   </div>
