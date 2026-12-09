@@ -9,5 +9,8 @@ RewriteRule ^index\.(html|php)$ / [R=301,L,NE]
 RewriteCond %{THE_REQUEST} \s/+equipe/([A-Za-z0-9-]+)\.html[?\s] [NC]
 RewriteRule ^equipe/([A-Za-z0-9-]+)\.html$ /equipe/$1 [R=301,L,NE]
 
+# Redirect the former misspelled Concetta URL to the corrected canonical path
+RewriteRule ^equipe/conchetta/?$ /equipe/concetta [R=301,L,NC]
+
 # Serve /equipe/name directly from that profile's index file
 RewriteRule ^equipe/([A-Za-z0-9-]+)/?$ equipe/$1/index.html [L,NC]
