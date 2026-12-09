@@ -13,3 +13,10 @@ html:has(#equipe:target) .site-header .brand-logo-white{opacity:1!important}
 .team-any-booking p{margin:0;color:rgba(255,255,255,.66);font-size:12px}
 @media(max-width:640px){.team-carousel-heading .team-any-booking{align-items:flex-start}.team-any-booking-button{min-height:44px;padding:0 16px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.site-header .nav-cta{transition:none}.site-header .nav-cta:hover{transform:none}}
+
+/* Service icons on every stylist profile */
+.profile-service-icon{display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;margin:0 0 14px;border:1px solid rgba(255,255,255,.28);border-radius:16px;background:rgba(255,255,255,.09);color:#f8f5ed}
+.profile-service-icon svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.profile-service-card h3{margin-top:0}
+.profile-service-card.is-coming-soon .profile-service-icon{border-color:rgba(16,35,25,.16);background:rgba(16,35,25,.06);color:#176d47}
+@media(max-width:640px){.profile-service-icon{width:44px;height:44px;flex-basis:44px;margin-bottom:12px}.profile-service-icon svg{width:23px;height:23px}}

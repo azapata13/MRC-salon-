@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" viewBox="0 0 0 0">
+<symbol id="icon-men-cut" viewBox="0 0 24 24"><path d="M6 3v11a6 6 0 0 0 12 0V3M6 8h12"/></symbol>
+<symbol id="icon-men-beard" viewBox="0 0 24 24"><path d="M7 4c0 5 1 8 5 11 4-3 5-6 5-11M8 11c-2 2-2 6 4 9 6-3 6-7 4-9"/></symbol>
+<symbol id="icon-men-cut-beard" viewBox="0 0 24 24"><path d="M5 4v8a7 7 0 0 0 14 0V4M8 15c1 3 3 5 4 5s3-2 4-5"/></symbol>
+<symbol id="icon-men-head-shave-beard" viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7c0 4 3 5 3 8h8c0-3 3-4 3-8a7 7 0 0 0-7-7ZM8 18c1 2 2 3 4 3s3-1 4-3"/></symbol>
+<symbol id="icon-child" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 21c0-5 2-8 6-8s6 3 6 8M9 8h.01M15 8h.01"/></symbol>
+<symbol id="icon-women-cut" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6c0 5-2 7-2 7h16s-2-2-2-7a6 6 0 0 0-6-6Zm-4 9c1 5 7 5 8 0"/></symbol>
+<symbol id="icon-women-cut-blowout" viewBox="0 0 24 24"><path d="M7 4c3 2 7 2 10 0M6 8c4 3 8 3 12 0M5 12c5 4 9 4 14 0M8 17c2 2 6 2 8 0"/></symbol>
+<symbol id="icon-women-long-thick-cut-blowout" viewBox="0 0 24 24"><path d="M8 3c6 4 6 14 0 18M12 3c6 4 6 14 0 18M16 3c6 4 6 14 0 18"/></symbol>
+<symbol id="icon-women-blowout" viewBox="0 0 24 24"><path d="M5 6c4-3 10-3 14 0M4 10c5-3 11-3 16 0M6 14c4-2 8-2 12 0M8 18c3-1 5-1 8 0"/></symbol>
+<symbol id="icon-hair-extension" viewBox="0 0 24 24"><path d="M8 3c5 4 5 14 0 18M12 3c5 4 5 14 0 18M16 3c5 4 5 14 0 18"/></symbol>
+</svg>
