@@ -51,3 +51,29 @@ html:has(#equipe:target) .site-header .brand-logo-white{opacity:1!important}
 @media(max-width:900px){.profile-service-group,.profile-service-group.is-active{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.profile-service-card{min-height:215px;padding:19px}}
 @media(max-width:620px){.profile-category-nav{gap:8px;margin:18px 0 28px}.profile-category-button{min-height:42px;padding:0 14px;font-size:13px}.profile-service-group,.profile-service-group.is-active{grid-template-columns:1fr;gap:12px;margin-bottom:28px}.profile-service-group-title{margin-top:22px;scroll-margin-top:98px}.profile-service-card{min-height:185px;padding:20px}.profile-service-card-meta strong{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.profile-service-card{animation:none}}
+
+/* Higher-contrast category anchors and service palettes */
+.profile-category-nav{position:relative;z-index:2;display:flex!important;flex-wrap:wrap;gap:12px;margin:24px 0 26px;padding:4px 0}
+.profile-category-button{min-height:48px;padding:0 22px;border:1px solid rgba(18,55,39,.24)!important;border-radius:999px;background:linear-gradient(135deg,#fffdf8,#e8f0e8)!important;color:#173a2b!important;box-shadow:0 8px 22px rgba(13,47,32,.14);font-size:14px;font-weight:750;letter-spacing:.01em}
+.profile-category-button:hover{background:linear-gradient(135deg,#fff,#dcebe0)!important;transform:translateY(-2px);box-shadow:0 12px 26px rgba(13,47,32,.2)}
+.profile-service-group-title{color:#193a2b!important}
+.profile-service-card{--card-a:#d7efda;--card-b:#aed8b5;--card-ink:#183b29;position:relative;min-height:230px;color:var(--card-ink)!important;border:1px solid rgba(25,55,37,.18)!important;background:linear-gradient(135deg,var(--card-a),var(--card-b),var(--card-a))!important;background-size:230% 230%!important;box-shadow:0 12px 26px rgba(24,54,37,.13);animation:servicePaletteMotion 10s ease-in-out infinite alternate!important}
+.profile-service-card:nth-of-type(2){animation-delay:-2s!important}.profile-service-card:nth-of-type(3){animation-delay:-4s!important}.profile-service-card:nth-of-type(4){animation-delay:-6s!important}.profile-service-card:nth-of-type(5){animation-delay:-8s!important}
+.profile-service-card h3,.profile-service-card p,.profile-service-card-meta strong{color:var(--card-ink)!important}
+.profile-service-card h3{font-weight:750}
+.profile-service-card-meta span{color:var(--card-ink)!important;border-color:rgba(27,52,37,.28)!important;background:rgba(255,255,255,.38)}
+.profile-service-card .profile-service-icon{color:var(--card-ink)!important;border-color:rgba(27,52,37,.22)!important;background:rgba(255,255,255,.42)!important}
+.profile-service-group[data-profile-service-group="hommes"] .profile-service-card:nth-of-type(1){--card-a:#d7efda;--card-b:#b8dfc1;--card-ink:#173b28}
+.profile-service-group[data-profile-service-group="hommes"] .profile-service-card:nth-of-type(2){--card-a:#c9eadb;--card-b:#9fd4be;--card-ink:#153b32}
+.profile-service-group[data-profile-service-group="hommes"] .profile-service-card:nth-of-type(3){--card-a:#bddfc8;--card-b:#8ec7a2;--card-ink:#163b28}
+.profile-service-group[data-profile-service-group="hommes"] .profile-service-card:nth-of-type(4){--card-a:#d9edbc;--card-b:#b6d883;--card-ink:#35451e}
+.profile-service-group[data-profile-service-group="femmes"] .profile-service-card:nth-of-type(1){--card-a:#dceafa;--card-b:#b8d4f1;--card-ink:#1e3650}
+.profile-service-group[data-profile-service-group="femmes"] .profile-service-card:nth-of-type(2){--card-a:#d8e0fa;--card-b:#b4c1ed;--card-ink:#273657}
+.profile-service-group[data-profile-service-group="femmes"] .profile-service-card:nth-of-type(3){--card-a:#cbeaf0;--card-b:#9dd8e2;--card-ink:#193c47}
+.profile-service-group[data-profile-service-group="femmes"] .profile-service-card:nth-of-type(4){--card-a:#ccdcf1;--card-b:#a7c1e2;--card-ink:#233754}
+.profile-service-group[data-profile-service-group="femmes"] .profile-service-card:nth-of-type(5){--card-a:#dceef8;--card-b:#b9dced;--card-ink:#1d3b4a}
+.profile-service-group[data-profile-service-group="enfants"] .profile-service-card{--card-a:#f8e6ae;--card-b:#eccb72;--card-ink:#493717}
+.profile-service-group[data-profile-service-group="enfants"] .profile-service-card .profile-service-card-meta span{border-color:rgba(73,55,23,.28)!important}
+@keyframes servicePaletteMotion{0%{background-position:0% 50%;transform:translateY(0)}100%{background-position:100% 50%;transform:translateY(-5px)}}
+@media(max-width:620px){.profile-category-nav{gap:9px;margin:18px 0 22px}.profile-category-button{min-height:44px;padding:0 16px;font-size:13px}.profile-service-card{min-height:200px}}
+@media(prefers-reduced-motion:reduce){.profile-service-card{animation:none!important}}
