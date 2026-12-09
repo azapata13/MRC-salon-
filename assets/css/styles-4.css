@@ -120,3 +120,6 @@ html:has(#equipe:target) .site-header .brand-logo-white{opacity:1!important}
 
 /* Keep the team anchor full-viewport so the next pale section stays below the screen. */
 html:has(#equipe:target) #equipe{min-height:100vh!important;min-height:100svh!important;background:#000!important}
+
+/* Avoid a one-pixel seam from viewport rounding below the team section. */
+html:has(#equipe:target) #equipe{min-height:calc(100svh + 4px)!important}
