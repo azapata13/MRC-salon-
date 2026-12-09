@@ -9,10 +9,10 @@ Dernière mise à jour : 8 décembre 2026
 - Base visuelle et interactions reprises du site Jenncut.
 - Identité MRC Salon intégrée.
 - Hero avec Homme / Femme / Enfant.
-- Boutons équipe dans le hero : Jennifer, Conchetta, Lola, Émilie, Maryse.
+- Boutons équipe dans le hero : Jennifer, Concetta, Lola, Émilie, Maryse.
 - Section « Notre histoire » avec l'historique depuis 1991.
 - Section « Notre équipe » avec 5 profils.
-- Pages individuelles pour Jennifer, Conchetta, Lola, Émilie et Maryse.
+- Pages individuelles pour Jennifer, Concetta, Lola, Émilie et Maryse.
 - Pop-up de transition Maryse Racine Coiffure → MRC Salon.
 - Adresse : 171 rue Saint-Charles Ouest, Longueuil.
 - Structure Google Avis prévue.
@@ -27,7 +27,7 @@ Dernière mise à jour : 8 décembre 2026
 ### Contenu
 - Photos finales de chaque membre de l'équipe.
 - Bio courte de Jennifer.
-- Bio courte de Conchetta.
+- Bio courte de Concetta.
 - Bio courte de Lola.
 - Bio courte d'Émilie.
 - Bio courte de Maryse.
@@ -37,7 +37,7 @@ Dernière mise à jour : 8 décembre 2026
 ### Services et rendez-vous
 - Liste exacte des services par employée.
 - Prix et durées exactes dans Square.
-- Liens Square de Jennifer / Conchetta / Lola / Émilie.
+- Liens Square de Jennifer / Concetta / Lola / Émilie.
 - Square séparé de Maryse.
 - Vérifier chaque bouton service → bon service Square.
 
