@@ -20,3 +20,34 @@ html:has(#equipe:target) .site-header .brand-logo-white{opacity:1!important}
 .profile-service-card h3{margin-top:0}
 .profile-service-card.is-coming-soon .profile-service-icon{border-color:rgba(16,35,25,.16);background:rgba(16,35,25,.06);color:#176d47}
 @media(max-width:640px){.profile-service-icon{width:44px;height:44px;flex-basis:44px;margin-bottom:12px}.profile-service-icon svg{width:23px;height:23px}}
+
+/* Always show service categories; anchors jump to each group. */
+.profile-category-nav{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 34px}
+.profile-category-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(255,255,255,.08);color:#f8f5ed;text-decoration:none;font-weight:650;transition:background .25s ease,transform .25s ease}
+.profile-category-button:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.profile-service-categories{display:block}
+.profile-service-group,.profile-service-group.is-active{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 38px}
+.profile-service-group-title{grid-column:1/-1;margin:28px 0 2px;color:#f8f5ed;font-size:clamp(28px,3.4vw,42px);letter-spacing:-.035em;scroll-margin-top:120px}
+.profile-service-card{position:relative;isolation:isolate;min-height:230px;padding:22px;border-color:rgba(255,255,255,.2);background:linear-gradient(135deg,var(--card-a,#16533f),var(--card-b,#123528),var(--card-a,#16533f));background-size:220% 220%;box-shadow:0 14px 36px rgba(0,0,0,.12);animation:profileCardDrift 26s ease-in-out infinite alternate}
+.profile-service-card:nth-of-type(2){animation-delay:-4s}.profile-service-card:nth-of-type(3){animation-delay:-8s}.profile-service-card:nth-of-type(4){animation-delay:-12s}.profile-service-card:nth-of-type(5){animation-delay:-16s}
+.profile-service-card-category{display:none!important}
+.profile-service-card h3{margin:2px 0 10px;font-size:clamp(19px,1.8vw,25px);line-height:1.15}
+.profile-service-card-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin:auto 0 0}
+.profile-service-group[data-profile-service-group="hommes"] .profile-service-card:nth-of-type(1){--card-a:#216b50;--card-b:#12392d}
+.profile-service-group[data-profile-service-group="hommes"] .profile-service-card:nth-of-type(2){--card-a:#256a68;--card-b:#173d3b}
+.profile-service-group[data-profile-service-group="hommes"] .profile-service-card:nth-of-type(3){--card-a:#586a3b;--card-b:#303c29}
+.profile-service-group[data-profile-service-group="hommes"] .profile-service-card:nth-of-type(4){--card-a:#71513f;--card-b:#3c3028}
+.profile-service-group[data-profile-service-group="femmes"] .profile-service-card:nth-of-type(1){--card-a:#76506b;--card-b:#422b40}
+.profile-service-group[data-profile-service-group="femmes"] .profile-service-card:nth-of-type(2){--card-a:#84504a;--card-b:#4b302f}
+.profile-service-group[data-profile-service-group="femmes"] .profile-service-card:nth-of-type(3){--card-a:#4b5e79;--card-b:#2d384d}
+.profile-service-group[data-profile-service-group="femmes"] .profile-service-card:nth-of-type(4){--card-a:#665183;--card-b:#392e54}
+.profile-service-group[data-profile-service-group="femmes"] .profile-service-card:nth-of-type(5){--card-a:#ddE7dc;--card-b:#cbd9cb;color:#14251b;border-color:rgba(20,37,27,.16)}
+.profile-service-group[data-profile-service-group="femmes"] .profile-service-card:nth-of-type(5) .profile-service-icon{color:#176d47;border-color:rgba(20,37,27,.18);background:rgba(20,37,27,.06)}
+.profile-service-group[data-profile-service-group="femmes"] .profile-service-card:nth-of-type(5) .profile-service-card-meta strong{color:#176d47}
+.profile-service-group[data-profile-service-group="enfants"] .profile-service-card{--card-a:#e4c47f;--card-b:#c99b56;color:#2d2519;border-color:rgba(45,37,25,.16)}
+.profile-service-group[data-profile-service-group="enfants"] .profile-service-card .profile-service-icon{color:#5d421e;border-color:rgba(45,37,25,.2);background:rgba(255,255,255,.25)}
+.profile-service-group[data-profile-service-group="enfants"] .profile-service-card .profile-service-card-meta span{border-color:rgba(45,37,25,.35);color:#3f321e}
+@keyframes profileCardDrift{0%{background-position:0% 50%;transform:translateY(0)}100%{background-position:100% 50%;transform:translateY(-2px)}}
+@media(max-width:900px){.profile-service-group,.profile-service-group.is-active{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.profile-service-card{min-height:215px;padding:19px}}
+@media(max-width:620px){.profile-category-nav{gap:8px;margin:18px 0 28px}.profile-category-button{min-height:42px;padding:0 14px;font-size:13px}.profile-service-group,.profile-service-group.is-active{grid-template-columns:1fr;gap:12px;margin-bottom:28px}.profile-service-group-title{margin-top:22px;scroll-margin-top:98px}.profile-service-card{min-height:185px;padding:20px}.profile-service-card-meta strong{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.profile-service-card{animation:none}}
