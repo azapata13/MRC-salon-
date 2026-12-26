@@ -12,7 +12,7 @@
 <script defer src="assets/js/config.js"></script>
 <script defer src="assets/js/main.js?v=51"></script>
 <script defer src="assets/js/profile-booking.js?v=4"></script>
-<script defer src="assets/js/language-toggle.js?v=5"></script>
+<script defer src="assets/js/language-toggle.js?v=6"></script>
 <script defer src="assets/js/velaris.js"></script>
 <script defer src="assets/js/curved-lens-carousel.js?v=20261209a"></script>
 <style>
@@ -28,7 +28,7 @@ body.home-page .site-header .nav-links a,body.home-page .site-header .language-t
 body.home-page .site-header .brand-logo-white{opacity:1!important}
 body.home-page .site-header .brand-logo-black{opacity:0!important}
 body.home-page .site-header .menu-btn span{background:#fbf6eb!important}
-</style>
+.google-review-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.google-review-actions .btn{white-space:normal}.mrc-social-links{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px}.mrc-social-links a{display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none;font-size:14px}.mrc-social-links a:hover{text-decoration:underline}.mrc-social-links svg{width:21px;height:21px;flex-shrink:0}.mrc-social-links a:focus-visible{outline:2px solid currentColor;outline-offset:4px}</style>
 </head>
 <body class="home-page">
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -137,14 +137,16 @@ body.home-page .site-header .menu-btn span{background:#fbf6eb!important}
     <div class="reviews-copy reveal">
       <span class="eyebrow">Avis Google</span>
       <h2>La confiance bâtie au fil des années.</h2>
-      <p>Les avis Google de Maryse Racine Coiffure seront intégrés ici à la fiche Google Business de MRC Salon.</p>
+      <p>Retrouvez les avis de nos clients sur la fiche Google historique du salon.</p>
     </div>
     <div class="google-card reveal">
-      <span class="pending-pill">Intégration à venir</span>
-      <div class="google-stars">★★★★★</div>
+      <span class="pending-pill">Google</span>
       <h3>Avis Google Business</h3>
-      <p>Connexion à la fiche existante et affichage des avis à finaliser avant le déploiement public.</p>
-      <a class="btn btn-outline" href="#" onclick="return false">Voir les avis Google</a>
+      <p>Découvrez les expériences de nos clients ou partagez la vôtre.</p>
+      <div class="google-review-actions">
+        <a class="btn btn-outline" href="https://www.google.com/maps?cid=7892377486149239280" target="_blank" rel="noopener noreferrer">Voir les avis Google</a>
+        <a class="btn btn-green" href="https://g.page/r/CfBBNw-CW4dtEBM/review" target="_blank" rel="noopener noreferrer">Laisser un avis Google</a>
+      </div>
     </div>
   </div>
 </section>
@@ -221,7 +223,11 @@ body.home-page .site-header .menu-btn span{background:#fbf6eb!important}
 <footer>
   <div class="container">
     <div class="footer-top">
-      <div class="footer-brand"><img alt="MRC Salon" src="assets/img/mrc-logo-cream.png?v=20261209a"/><p>Coiffure pour femmes, hommes et enfants au cœur du Vieux-Longueuil.</p></div>
+      <div class="footer-brand"><img alt="MRC Salon" src="assets/img/mrc-logo-cream.png?v=20261209a"/><p>Coiffure pour femmes, hommes et enfants au cœur du Vieux-Longueuil.</p>
+        <div class="mrc-social-links">
+          <a href="https://www.facebook.com/share/1EPh9qz5rc/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 21v-8h2.8l.4-3H14V8c0-.9.3-1.5 1.6-1.5H17V3.8a21 21 0 0 0-2.4-.1C12 3.7 10 5.3 10 8v2H7v3h3v8z"/></svg><span>Facebook</span></a>
+          <a href="https://www.instagram.com/maryseracinecoiffureboutique?fqnt=MXMzNHc2ZGhxYzhwZw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+        </div></div>
       <div class="footer-col"><h4>Navigation</h4><a href="#histoire">Notre histoire</a><a href="#equipe">Notre équipe</a><a href="#avis">Avis</a><a href="#adresse">Adresse</a><a href="#contact">Contact</a></div>
       <div class="footer-col"><h4>Légal</h4><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions</a><a href="temoins.html">Témoins / cookies</a><a data-cookie-manage href="#">Gérer les témoins</a></div>
     </div>
