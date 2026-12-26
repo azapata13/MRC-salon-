@@ -1,5 +1,19 @@
 # MRC Salon
 
-Site officiel en construction de MRC Salon, salon de coiffure situé au 171 Rue Saint-Charles Ouest à Longueuil, Québec.
+> Salon de coiffure historique du Vieux-Longueuil, sur la Rive-Sud de Montréal. Maryse Racine Coiffure devient MRC Salon; ouverture sous la nouvelle identité à compter du 1er janvier 2027.
 
-Le contenu, les services et les liens de réservation ne sont pas encore finalisés.
+Adresse : 171 rue Saint-Charles Ouest, Longueuil, QC J4H 1C8, Canada. Téléphone : +1 450 442-2323.
+
+Services : coupe femme, homme et enfant; mise en plis; coloration et balayage sur demande. Services de barbe avec Jennifer seulement. Les coupes homme affichées sont de 37 $ taxes incluses chez Concetta, Émilie, Lola et Maryse et 40 $ avec Jennifer. Consultez chaque profil pour les prix et les disponibilités à jour.
+
+## Pages officielles
+- [Accueil et réservations](https://mrcsalon.ca/)
+- [Jennifer](https://mrcsalon.ca/equipe/jennifer)
+- [Concetta](https://mrcsalon.ca/equipe/concetta)
+- [Émilie](https://mrcsalon.ca/equipe/emilie)
+- [Lola](https://mrcsalon.ca/equipe/lola)
+- [Maryse Racine](https://mrcsalon.ca/equipe/maryse)
+- [Adresse](https://mrcsalon.ca/#adresse)
+- [Avis Google](https://mrcsalon.ca/#avis)
+
+Pour les services complexes, demander un prix; les créneaux et services actuels figurent dans les réservations officielles liées aux profils.
