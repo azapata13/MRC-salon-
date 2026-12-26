@@ -1,5 +1,8 @@
 (() => {
   const pairs = {
+  "Retrouvez les avis de nos clients sur la fiche Google historique du salon.": "Read our clients’ reviews on the salon’s existing Google Business Profile.",
+  "Découvrez les expériences de nos clients ou partagez la vôtre.": "Discover our clients’ experiences or share your own.",
+  "Laisser un avis Google": "Leave a Google review",
   "Notre équipe": "Our team",
   "Notre équipe.": "Our team.",
   "Avis": "Reviews",
