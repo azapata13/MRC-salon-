@@ -175,6 +175,11 @@ html[lang=en] .prism-en{display:inline}
 @media(prefers-reduced-motion:reduce){.mrc-prism .prism-slab,.mrc-prism .prism-frame,.mrc-prism .prism-slab::after,.mrc-prism .prism-cta{transition:none;transform:none}}
 </style>
 
+<script defer src="assets/js/google-reviews.js?v=20261229"></script>
+
+<style>
+.g-review-load[hidden]{display:none!important}.g-review-load{margin-top:12px}.g-review-status:empty,.g-review-panel:empty{display:none}.g-review-status{margin-top:12px}.g-review-panel{margin-top:16px;padding:14px;border:1px solid #e7e6df;border-radius:16px;background:#fbfaf5;color:#30332f}.g-review-total{font-weight:700;font-size:18px;margin:0 0 16px}.g-review-item{border-top:1px solid rgba(3,48,30,.11);padding:16px 0}.g-review-item a{font-weight:700;color:inherit}.g-review-rating{font-weight:700;margin:4px 0}.g-review-date{font-size:12px;color:#61665f}.g-review-text{white-space:pre-line;overflow-wrap:anywhere;font-size:14px;line-height:1.55}.g-review-attribution{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;font-size:12px}.g-review-attribution a{color:inherit;text-decoration:underline}.g-review-attribution .g-review-google-label{font:400 14px Roboto,Arial,sans-serif;white-space:nowrap;color:#5e5e5e}@media(max-width:560px){.g-review-panel{padding:10px}.g-review-item{padding:13px 0}.g-review-total{font-size:16px}}
+</style>
 </head>
 <body class="home-page">
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -355,6 +360,11 @@ html[lang=en] .prism-en{display:inline}
       <span class="pending-pill">Google</span>
       <h3>Avis Google Business</h3>
       <p>Découvrez les expériences de nos clients ou partagez la vôtre.</p>
+      <div data-google-reviews>
+        <button type="button" class="btn btn-outline g-review-load" data-google-load hidden>Afficher les avis ici</button>
+        <p data-google-status class="g-review-status" role="status" aria-live="polite"></p>
+        <div data-google-panel class="g-review-panel" aria-live="polite"></div>
+      </div>
       <div class="google-review-actions">
         <a class="btn btn-outline" href="https://www.google.com/maps?cid=7892377486149239280" target="_blank" rel="noopener noreferrer">Voir les avis Google</a>
         <a class="btn btn-green" href="https://g.page/r/CfBBNw-CW4dtEBM/review" target="_blank" rel="noopener noreferrer">Laisser un avis Google</a>
