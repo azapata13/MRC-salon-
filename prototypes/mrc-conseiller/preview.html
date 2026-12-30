@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MRC Conseiller – prototype</title>
+<style>body{margin:0;background:#f3f1ed;color:#20201e;font:16px system-ui,sans-serif}main{max-width:650px;margin:auto;padding:24px}h1{font-size:clamp(30px,7vw,48px);letter-spacing:-.04em}button,a,select,input{font:inherit}button,a.action{border:1px solid #d4d0c9;border-radius:14px;padding:12px;background:white;color:#181818;cursor:pointer;display:inline-block;margin:4px;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3478bf;outline-offset:2px}form{display:flex;flex-wrap:wrap;gap:8px}input{box-sizing:border-box;min-width:0;flex:1 1 240px;padding:12px;border:1px solid #bbb;border-radius:14px}article{background:white;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 4px 20px #0000000a}article h3{margin:0 0 6px}small{color:#555}#lang{float:right}button.primary{background:#171717;color:white}.note{padding:12px;background:#e9e4da;border-radius:12px}ul{padding-left:20px;line-height:1.6}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}</style>
+<main><button id="lang" type="button">EN</button><small>MRC SALON · V0.1</small><h1 id="title">Comment puis-je vous aider?</h1><p class="note" id="note">Démo locale. Aucun renseignement personnel, aucune réservation réelle.</p><div id="quick"></div><form id="ask"><label for="question" id="label">Votre question</label><input id="question" maxlength="500" autocomplete="off" placeholder="Ex. Coupe et mise en plis" required><button class="primary" id="send">Envoyer</button></form><div id="response" aria-live="polite" aria-atomic="true"></div><noscript>JavaScript est nécessaire à cette démo.</noscript></main>
+<script type="module">
+import {advise,respond,catalog,contact} from './advisor.mjs';
+let lang='fr';const $=id=>document.getElementById(id);
+const t=(fr,en)=>lang==='fr'?fr:en;
+function el(tag,content,parent,cls){const x=document.createElement(tag);x.textContent=content;if(cls)x.className=cls;parent.append(x);return x;}
+function button(label,fn,parent){const x=el('button',label,parent);x.type='button';x.addEventListener('click',fn);return x;}
+function contactButtons(r,parent){el('p',r.message||t('Contactez le salon.','Contact the salon.'),parent);
+ if(r.staff?.length)el('p',r.staff.join(', '),parent);
+ el('p',t('450 442-2323 — '+contact.instruction.fr,'450 442-2323 — '+contact.instruction.en),parent);
+ for(const [label,url] of [[t('Appeler le salon','Call the salon'),contact.phone],[t('Écrire dans Square','Message us in Square'),contact.square]]){const a=el('a',label,parent,'action');a.href=url;a.addEventListener('click',e=>{e.preventDefault();window.alert(t('Démo : destination '+url,'Demo: destination '+url));});}
+}
+function render(r){const root=$('response');root.replaceChildren();
+ if(r.message&&r.type!=='contact')el('p',r.message,root);if(r.question)el('p',r.question,root);
+ if(r.cards){for(const card of r.cards){const p=el('article','',root);el('h3',card.label,p);el('small',card.staff.join(' · '),p);const list=el('ul','',p);for(const v of card.variants)el('li',v.label+' · '+new Intl.NumberFormat(lang==='fr'?'fr-CA':'en-CA',{style:'currency',currency:'CAD'}).format(v.price)+' · '+v.minutes+' min',list);el('small',card.tax==='included'?t('Taxes incluses','Tax included'):t('Tarif affiché, taxes à confirmer','Listed rate, tax to confirm'),p);button(t('Voir dans Square (démo)','View Square (demo)'),()=>window.alert(t('Démo seulement : '+card.link,'Demo only: '+card.link)),p);}return;}
+ if(r.contact)contactButtons(r,root);
+}
+function setup(){document.documentElement.lang=lang;$('lang').textContent=lang==='fr'?'EN':'FR';$('title').textContent=t('Comment puis-je vous aider?','How can I help you?');$('note').textContent=t('Démo locale. Aucun renseignement personnel, aucune réservation réelle.','Local demo. No personal information, no real appointment.');$('label').textContent=t('Votre question','Your question');$('send').textContent=t('Envoyer','Send');$('question').placeholder=t('Ex. Coupe et mise en plis','E.g. cut and blow-dry');$('quick').replaceChildren();$('response').replaceChildren();for(const [key,name] of [['men',t('Homme','Men')],['women',t('Femme','Women')],['child',t('Enfant','Children')],['technique',t('Techniques','Technical services')]])button(name,()=>render(advise(key==='technique'?{lang,intent:'technique'}:{lang,intent:'recommend',category:key})), $('quick'));}
+$('lang').onclick=()=>{lang=lang==='fr'?'en':'fr';setup();};
+$('ask').onsubmit=e=>{e.preventDefault();render(respond($('question').value,lang));$('question').value='';};setup();
+</script></html>
