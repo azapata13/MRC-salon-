@@ -39,7 +39,7 @@ export function validateAdvice(body){
    if(Object.keys(body).some(k=>!['lang','message'].includes(k))||!str(body.message,500)||pii.test(body.message))reject(400,'MESSAGE_REJECTED');
    return respond(body.message,body.lang);
  }
- enums(body.intent,['recommend','quote','availability','contact','technique','unknown-child-label'],true);
+ enums(body.intent,['recommend','quote','availability','contact','technique','unknown-child-label','change-existing'],true);
  enums(body.service,ids);enums(body.category,['men','women','child','technique']);enums(body.staff,staff);enums(body.variant,variantIds);
  enums(body.hairLength,['above-shoulder','at-shoulder','below-shoulder','unspecified']);
  enums(body.technique,['perm','keratin','color','highlights','balayage','botox','other']);
