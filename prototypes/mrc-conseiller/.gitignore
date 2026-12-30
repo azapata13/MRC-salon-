@@ -1,0 +1,13 @@
+# Never commit local credentials or private files.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+private/
+privates/
+*.secret
+*.secret.json
