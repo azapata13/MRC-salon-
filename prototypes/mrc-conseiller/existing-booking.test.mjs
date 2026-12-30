@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {respond,advise} from './advisor.mjs';
+import {validateAdvice} from './secure-core.mjs';
+const samples=["Annuler mon rendez-vous","Je veux déplacer mon RDV","Change my appointment","Reschedule my booking","Cancel my haircut and book another","Je veux reporter à mardi","Modifier ma réservation","Move my appointment","Annule et réserve une coupe homme","Je veux changer mon rendez-vous pour Lola","I need to cancel","Postpone until tomorrow"];
+for(const text of samples)test(text,()=>{const r=respond(text);assert.equal(r.reason,'EXISTING_BOOKING_HUMAN_ONLY');assert.deepEqual(Object.keys(r.contact),['phone']);});
+test('normal new booking remains possible',()=>assert.equal(respond('Coupe femme court').type,'services'));
+test('change of color is not an appointment modification',()=>assert.notEqual(respond('Je veux changer de couleur').reason,'EXISTING_BOOKING_HUMAN_ONLY'));
+test('typed intent always routes to human',()=>assert.equal(advise({intent:'change-existing',lang:'en'}).reason,'EXISTING_BOOKING_HUMAN_ONLY'));
+test('server validator allows only safe handoff intent',()=>assert.equal(validateAdvice({lang:'fr',intent:'change-existing'}).reason,'EXISTING_BOOKING_HUMAN_ONLY'));
