@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {createServer} from 'node:net';
+import {once} from 'node:events';
+import {fileURLToPath} from 'node:url';
+test('HTTP loopback, same-origin, cookies, body limits and no secret serving',async(t)=>{
+ const port=await new Promise((resolve,reject)=>{const s=createServer();s.on('error',reject);s.listen(0,'127.0.0.1',()=>{const p=s.address().port;s.close(()=>resolve(p));});});
+ const origin='http://127.0.0.1:'+port;
+ const proc=spawn(process.execPath,[fileURLToPath(new URL('./server.mjs',import.meta.url))],{env:{MRC_MODE:'mock',MRC_PORT:String(port),MRC_ORIGIN:origin,MRC_MOCK_FIXTURES:'0'},stdio:['ignore','pipe','pipe']});
+ t.after(()=>{proc.kill();});
+ await Promise.race([once(proc.stdout,'data'),once(proc,'exit').then(()=>{throw Error('server failed to start');}),new Promise((_,rej)=>setTimeout(()=>rej(Error('listen timeout')),5000).unref())]);
+ const call=(path,data,extra={})=>fetch(origin+path,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',...extra},body:JSON.stringify(data)});
+ const s=await call('/api/session',{});assert.equal(s.status,200);assert.match(s.headers.get('set-cookie'),/HttpOnly; SameSite=Strict/);assert.equal((await s.json()).sessionId,undefined);
+ const cookie=s.headers.get('set-cookie').split(';')[0];
+ const r=await call('/api/advice',{lang:'fr',message:'coupe femme'},{Cookie:cookie});assert.equal(r.status,200);assert.ok((await r.json()).cards.length);
+ assert.equal((await call('/api/advice',{lang:'fr',message:'test'},{Origin:'https://evil.test',Cookie:cookie})).status,403);
+ assert.equal((await call('/api/advice',{lang:'fr',message:'test'})).status,401);
+ assert.equal((await call('/api/advice',{lang:'fr',message:'x'.repeat(5000)},{Cookie:cookie})).status,413);
+ assert.equal((await fetch(origin+'/.env')).status,404);
+ assert.equal((await fetch(origin+'/secure-core.mjs')).status,404);
+ assert.match((await fetch(origin+'/')).headers.get('content-security-policy'),/frame-ancestors 'none'/);
+});
