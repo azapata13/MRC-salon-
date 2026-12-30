@@ -113,7 +113,7 @@
       return result;
     }).join(" ");
     copy.classList.remove("clc-in");
-    copy.innerHTML = '<span class="clc-kicker">' + escapeHTML(kicker) + '</span><h2 class="clc-title"><span class="clc-line">' + words + "</span></h2>";
+    copy.innerHTML = '<span class="clc-kicker">' + escapeHTML(kicker) + '</span><h3 class="clc-title"><span class="clc-line">' + words + "</span></h3>";
     if (animate && shown) {
       requestAnimationFrame(() => requestAnimationFrame(() => copy.classList.add("clc-in")));
     } else if (shown) {
