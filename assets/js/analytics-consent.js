@@ -20,8 +20,8 @@
   let state = validState();
   let ui, lastFocused;
   const text = {
-    fr: { title:'Vos choix de confidentialité', description:'Avec votre accord, Google Analytics mesure les visites et les clics de réservation ou d’appel. Aucun témoin d’analyse n’est installé si vous refusez. Vous pouvez retirer votre consentement à tout moment.', reject:'Refuser l’analyse', accept:'Accepter l’analyse', manage:'Gérer les témoins', close:'Fermer', policy:'Détails et confidentialité' },
-    en: { title:'Your privacy choices', description:'With your permission, Google Analytics measures visits and booking or call clicks. No analytics cookies are installed if you decline. You can withdraw consent at any time.', reject:'Decline analytics', accept:'Accept analytics', manage:'Manage cookies', close:'Close', policy:'Details and privacy' }
+    fr: { title:'Vos préférences', description:'Avec votre accord, Google Analytics mesure les visites et les clics de réservation ou d’appel. Refuser ne change rien à vos réservations; modifiez votre choix à tout moment.', reject:'Refuser', accept:'Accepter', manage:'Gérer les témoins', policy:'Confidentialité et témoins' },
+    en: { title:'Your preferences', description:'With your permission, Google Analytics measures visits and booking or call clicks. Declining does not affect bookings; change your choice at any time.', reject:'Decline', accept:'Accept', manage:'Manage cookies', policy:'Privacy and cookies' }
   };
   const lang = () => document.documentElement.lang.toLowerCase().startsWith('en') ? 'en' : 'fr';
   const send = name => {
@@ -83,11 +83,11 @@
     }
     document.querySelectorAll('[data-cookie-manage]').forEach(el => { el.textContent = tr.manage; });
   };
-  function open(){
+  function open(focus = true){
     lastFocused = document.activeElement;
     ui.hidden = false;
     updateLabels();
-    ui.querySelector('button').focus();
+    if (focus) ui.querySelector('button').focus({preventScroll:true});
   }
   function close(){
     ui.hidden = true;
@@ -95,19 +95,18 @@
   }
   function mount(){
     const style = document.createElement('style');
-    style.textContent = '.mrc-consent[hidden]{display:none!important}.mrc-consent{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:9998;max-width:660px;margin:0 auto;padding:1.15rem;background:#fff;color:#222;border:1px solid #bbb;border-radius:16px;box-shadow:0 8px 32px #0003;font:inherit;max-height:85vh;overflow:auto}.mrc-consent h2{font-size:1.25rem;margin:0 0 .6rem}.mrc-consent p{font-size:.95rem;line-height:1.5;margin:.35rem 0 .7rem}.mrc-consent a{color:#222;text-decoration:underline}.mrc-consent .mrc-choice{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}.mrc-consent button{font:inherit;border:1px solid #333;border-radius:10px;background:#fff;color:#222;padding:.65rem .85rem;cursor:pointer;min-height:44px}.mrc-consent [data-mrc-decision]{flex:1;min-width:135px;background:#fff;color:#222;border:1px solid #333}.mrc-consent button:focus-visible,.mrc-consent a:focus-visible{outline:3px solid #286bbe;outline-offset:2px}.mrc-consent-footer{display:inline-block;color:inherit;text-decoration:underline}';
+    style.textContent = '.mrc-consent[hidden]{display:none!important}.mrc-consent{position:fixed;left:clamp(12px,3vw,36px);bottom:clamp(12px,3vw,32px);z-index:9998;width:min(420px,calc(100vw - 24px));box-sizing:border-box;padding:18px 20px;background:#fcf9f2;color:#292c25;border:1px solid #ded8cb;border-radius:18px;box-shadow:0 5px 32px #24231d20;font:inherit;max-height:85vh;overflow:auto}.mrc-consent h2{font-size:1.05rem;line-height:1.2;font-weight:650;letter-spacing:-.02em;margin:0 0 7px}.mrc-consent p{font-size:.88rem;line-height:1.5;margin:0 0 7px;color:#4c4d43}.mrc-consent a{font-size:.78rem;color:#34372c;text-underline-offset:3px;text-decoration:underline}.mrc-consent .mrc-choice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;margin-top:12px}.mrc-consent button{font:inherit;font-size:.88rem;font-weight:600;border:1px solid #33382c;border-radius:11px;background:transparent;color:#292c25;padding:9px 10px;cursor:pointer;min-height:44px;transition:background .15s,color .15s}.mrc-consent button:hover{background:#efeadf}.mrc-consent button:focus-visible,.mrc-consent a:focus-visible{outline:3px solid #286bbe;outline-offset:3px}.mrc-consent-footer{display:inline-block;color:inherit;text-decoration:underline}@media(max-width:480px){.mrc-consent{padding:15px 16px;bottom:12px;left:12px}}';
     document.head.appendChild(style);
     ui = document.createElement('section');
     ui.className = 'mrc-consent';
     ui.hidden = true;
     ui.setAttribute('role','region');
     ui.setAttribute('aria-labelledby','mrc-consent-heading');
-    ui.innerHTML = '<h2 id="mrc-consent-heading" data-mrc-label="title"></h2><p data-mrc-label="description"></p><a href="/temoins.html" data-mrc-label="policy"></a><div class="mrc-choice"><button type="button" data-mrc-decision="no" data-mrc-label="reject"></button><button type="button" data-mrc-decision="yes" data-mrc-label="accept"></button><button type="button" data-mrc-close data-mrc-label="close"></button></div>';
+    ui.innerHTML = '<h2 id="mrc-consent-heading" data-mrc-label="title"></h2><p data-mrc-label="description"></p><a href="/temoins.html" data-mrc-label="policy"></a><div class="mrc-choice"><button type="button" data-mrc-decision="no" data-mrc-label="reject"></button><button type="button" data-mrc-decision="yes" data-mrc-label="accept"></button></div>';
     document.body.appendChild(ui);
     ui.querySelector('[data-mrc-decision="yes"]').addEventListener('click',()=>decide(true));
     ui.querySelector('[data-mrc-decision="no"]').addEventListener('click',()=>decide(false));
-    ui.querySelector('[data-mrc-close]').addEventListener('click',close);
-    ui.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+    ui.addEventListener('keydown',e=>{if(e.key==='Escape' && validState())close();});
     if(!document.querySelector('[data-cookie-manage]')){
       const link = document.createElement('a');
       link.href = '#';
@@ -139,7 +138,7 @@
     if (state?.analytics) activate();
     else {
       clearAnalytics();
-      if (!state) open();
+      if (!state) open(false);
     }
   }
   mount();
