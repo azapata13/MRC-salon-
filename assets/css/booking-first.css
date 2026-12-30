@@ -52,3 +52,12 @@ html[lang=en] .booking-en{display:inline!important}
 }
 @media(max-width:360px){.team-carousel-track{grid-template-columns:1fr!important}.team-carousel-card{height:225px!important}.profile-hero{grid-template-columns:92px minmax(0,1fr)!important}.profile-portrait{width:92px!important}}
 @media(prefers-reduced-motion:reduce){.booking-choice{scroll-behavior:auto}}
+
+/* Explicit technical-service contact options; retain booking-first styling. */
+.technical-contact-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin:12px 0}
+.technical-contact-actions a{flex-wrap:wrap;line-height:1.25;text-align:center}
+.technical-contact-actions .booking-contact-btn{flex:1 1 200px}
+.technical-contact-actions .prism-cta{margin:0;min-height:44px;flex:1 1 100%}
+.technical-contact-help{font-size:.9em;line-height:1.5;margin:0}
+#technique-contact{scroll-margin-top:100px}
+@media(max-width:640px){.technical-contact-actions .booking-contact-btn{flex:1 1 100%}}
