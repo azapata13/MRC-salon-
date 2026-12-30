@@ -1,6 +1,7 @@
 // Security-first pure core. No network calls and no real secrets.
 import {advise,catalog,respond} from './advisor.mjs';
 import {createMockBooking} from './booking-mock.mjs';
+import {normalizeClient,createMockCustomers,createCustomerResolver,createAbuseGuard,HANDOFF} from './client-guard.mjs';
 export class ApiError extends Error{constructor(status,code){super(code);this.status=status;this.code=code;}}
 const reject=(status,code)=>{throw new ApiError(status,code);};
 const isObj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.getPrototypeOf(x)===Object.prototype;
@@ -70,38 +71,44 @@ export function buildMockAdapter({fixtures=false}={}){
    const slot={id:'mock-fixture-'+q.service+'-'+q.variant+'-'+q.staff.normalize('NFD').replace(/[\u0300-\u036f]/g,''),version:'mock-v1',service:q.service,variant:q.variant,staff:q.staff,start:'2030-01-02T15:00:00Z',minutes:v.minutes};
    if([...accepted.values()].some(r=>r.slot.staff===slot.staff&&r.slot.start===slot.start))return [];
    return [slot];
- },async book({slot,idempotencyKey,mock}){
-   if(mock!==true||!slot.id.startsWith('mock-')||!idempotencyKey)return {status:'rejected'};
+ },async book({slot,idempotencyKey,mock,customerId}){
+   if(mock!==true||!slot.id.startsWith('mock-')||!idempotencyKey||!customerId)return {status:'rejected'};
    if(accepted.has(idempotencyKey))return accepted.get(idempotencyKey).result;
-   if([...accepted.values()].some(r=>r.slot.staff===slot.staff&&r.slot.start===slot.start))return {status:'rejected'};
-   const result={status:'accepted',id:'mock-rdv-'+(accepted.size+1)};
-   accepted.set(idempotencyKey,{result,slot:{...slot}});return result;
+   if([...accepted.values()].some(r=>(r.slot.staff===slot.staff||r.customerId===customerId)&&r.slot.start===slot.start))return {status:'rejected'};
+   const result={status:'accepted',id:'mock-rdv-'+(accepted.size+1),smsStatus:'unknown'};
+   accepted.set(idempotencyKey,{result,customerId,slot:{...slot}});return result;
  }};
 }
 /** Session IDs and nonce generation injected by HTTP entrypoint using node:crypto. */
-export function makeApi({config,random,now=Date.now,adapter=buildMockAdapter()}){
+export function makeApi({config,random,now=Date.now,adapter=buildMockAdapter(),customers=createMockCustomers(),guardOptions={}}){
  if(config?.mode!=='mock'||typeof random!=='function'||adapter?.mode!=='mock')reject(503,'MOCK_ONLY');
  // The HTTP entrypoint never accepts an arbitrary adapter; injection is only for tests.
- const sessions=new Map(),limit=makeLimiter({now,max:config.rateMax,window:config.rateWindow});
+ const submissions=new Map();
+ const sessions=new Map(),guard=createAbuseGuard({now,...guardOptions}),resolve=createCustomerResolver(customers);
  const token=()=>{const t=random();if(!str(t,128,/^[a-zA-Z0-9_-]{16,}$/))reject(503,'INVALID_RANDOM');return t;};
  const reap=()=>{const t=now();for(const [k,v] of sessions)if(v.expires<=t)sessions.delete(k);};
  const get=(sid)=>{reap();const s=sessions.get(sid);if(!s)reject(401,'SESSION_REQUIRED');return s;};
  return async function request({path,body,sessionId,ip='local'}){
-   limit(ip);reap();
-   if(path==='/api/session'){clean(body,[]);if(sessions.size>=config.maxSessions)reject(429,'SESSION_LIMIT');const sid=token();sessions.set(sid,{expires:now()+config.sessionTtl,drafts:new Map(),draftKey:new Map(),booking:createMockBooking(adapter)});return {sessionId:sid,data:{mode:'mock',expiresIn:config.sessionTtl/1000}};}
+   reap();
+   if(path==='/api/session'){clean(body,['website']);const admitted=guard.admit({ip,start:true,bot:body.website!==undefined&&body.website!==''});if(!admitted.ok)return {data:admitted};if(sessions.size>=config.maxSessions)reject(429,'SESSION_LIMIT');const sid=token();sessions.set(sid,{expires:now()+config.sessionTtl,drafts:new Map(),draftKey:new Map(),booking:createMockBooking(adapter)});return {sessionId:sid,data:{mode:'mock',expiresIn:config.sessionTtl/1000}};}
    const session=get(sessionId),booking=session.booking;
+   const admitted=guard.admit({ip,session:sessionId,input:new TextEncoder().encode(JSON.stringify(body)).length,output:path==='/api/advice'?400:0});
+   if(!admitted.ok)return {data:admitted};
+   try {
    if(path==='/api/advice')return {data:validateAdvice(body)};
    if(path==='/api/availability'){const q=validateBookingBody(body);return {data:{mode:'mock',slots:await withDeadline(()=>booking.search(q),config.timeout)}};}
    if(path==='/api/prepare'){
-      const q=validateBookingBody(body,true);
+      const {client,...fields}=body;const normalized=normalizeClient(client);if(!normalized)reject(400,'SYNTHETIC_CLIENT_REQUIRED');
+      const q=validateBookingBody(fields,true);
       // Session-bound fetch and exact revalidation. Return same nonce for identical request.
       const prepared=await withDeadline(()=>booking.prepare(q),config.timeout);
       if(!prepared)return {data:{mode:'mock',status:'unavailable'}};
-      const existing=session.draftKey.get(prepared.key);
-      if(existing){const {summary,status}=session.drafts.get(existing);return {data:{...summary,nonce:existing,status}};}
+      const draftKey=JSON.stringify([prepared.key,normalized.phone,normalized.name]);
+      const existing=session.draftKey.get(draftKey);
+      if(existing){const old=session.drafts.get(existing);if(old.expires>now()||old.result||old.pending)return {data:{...old.summary,nonce:existing,status:old.status}};}
       if(session.drafts.size>=16)reject(429,'DRAFT_LIMIT');
       const nonce=token(),{key,...summary}=prepared;
-      session.drafts.set(nonce,{key,summary,status:'prepared'});session.draftKey.set(key,nonce);
+      session.drafts.set(nonce,{key,summary,status:'prepared',client:normalized,expires:now()+120000});session.draftKey.set(draftKey,nonce);
       return {data:{...summary,nonce,status:'prepared'}};
    }
    if(path==='/api/confirm'){
@@ -109,12 +116,15 @@ export function makeApi({config,random,now=Date.now,adapter=buildMockAdapter()})
       const draft=session.drafts.get(body.nonce);if(!draft)reject(404,'DRAFT_NOT_FOUND');
       if(draft.result)return {data:draft.result};
       if(draft.pending)return {data:await draft.pending};
+      if(draft.expires<=now()){draft.client=null;draft.status='expired';return {data:{mock:true,status:'expired'}};}
       if(draft.status!=='prepared')return {data:{mock:true,status:'unknown-do-not-retry'}};
       draft.status='submitting';
       // Never retry a timed-out write: must reconcile first; no live write exists here.
-      draft.pending=withDeadline(()=>booking.confirm(draft.key,true),config.timeout).then(r=>{draft.status=r.status;draft.result=r;return r;},()=>{draft.status='unknown-do-not-retry';draft.result={mock:true,status:draft.status};return draft.result;});
+      const deadline=now()+config.timeout;
+      draft.pending=withDeadline(async()=>{const client=await resolve(draft.client);if(!client.id)return {...HANDOFF,mock:true};if(now()>=deadline||draft.status!=='submitting')return {mock:true,status:'unknown-do-not-retry'};const operation=JSON.stringify([client.id,draft.key]);if(submissions.has(operation))return submissions.get(operation);if(submissions.size>=4096)return {...HANDOFF,mock:true};const write=booking.confirm(draft.key,true,client.id);submissions.set(operation,write);return write;},config.timeout).then(r=>{draft.status=r.status;draft.result=r;draft.client=null;return r;},()=>{draft.status='unknown-do-not-retry';draft.result={mock:true,status:draft.status};draft.client=null;return draft.result;});
       return {data:await draft.pending};
    }
    reject(404,'NOT_FOUND');
+   }finally{admitted.release();}
  };
 }

@@ -15,19 +15,20 @@ export function createMockBooking(adapter){
    const slot=(await search(q)).find(x=>x.id===q.slotId&&x.start===q.start&&x.version===q.version);if(!slot)return null;
    const key=stable(q),summary={key,service:q.service,variant:q.variant,staff:q.staff,start:slot.start,price:matching.variant.price,minutes:matching.variant.minutes,mock:true};
    prepared.set(key,{q:{...q},summary});return summary;
- },async confirm(key,consent){
+ },async confirm(key,consent,customerId='mock-legacy-test'){
    if(consent!==true||!prepared.has(key))return {status:'not-confirmed',mock:true};
-   if(completed.has(key))return completed.get(key);
-   if(inflight.has(key))return inflight.get(key);
+   const submission=JSON.stringify([customerId,key]);
+   if(completed.has(submission))return completed.get(submission);
+   if(inflight.has(submission))return inflight.get(submission);
    const {q}=prepared.get(key);
    const task=(async()=>{
       const slot=(await search(q)).find(x=>x.id===q.slotId&&x.start===q.start&&x.version===q.version);
       if(!slot)return {status:'unavailable',mock:true};
-      const result=await adapter.book({slot,idempotencyKey:key,mock:true});
-      if(result?.status==='accepted'&&typeof result.id==='string'){const out={status:'accepted',id:result.id,mock:true,notificationsGuaranteed:false};completed.set(key,out);return out;}
+      const result=await adapter.book({slot,idempotencyKey:submission,mock:true,customerId});
+      if(result?.status==='accepted'&&typeof result.id==='string'){const out={status:'accepted',id:result.id,mock:true,notificationsGuaranteed:false,smsStatus:'not-sent-mock'};completed.set(submission,out);return out;}
       return {status:'not-confirmed',mock:true};
    })();
-   inflight.set(key,task);try{return await task;}finally{inflight.delete(key);}
+   inflight.set(submission,task);try{return await task;}finally{inflight.delete(submission);}
  }};
 }
 /** Processing metadata is descriptive, not an authorization to overbook.
