@@ -1,16 +1,30 @@
 DirectoryIndex index.html
 RewriteEngine On
 
-# Keep the homepage at the domain root
+# Canonical public pages only. Do not redirect payroll/API paths or requests.
+# Keep the homepage at the HTTPS, non-www domain root.
 RewriteCond %{THE_REQUEST} \s/+index\.(html|php)[?\s] [NC]
-RewriteRule ^index\.(html|php)$ / [R=301,L,NE]
+RewriteRule ^index\.(html|php)$ https://mrcsalon.ca/ [R=301,L,NE]
 
-# Redirect legacy .html profile URLs to their clean URLs
-RewriteCond %{THE_REQUEST} \s/+equipe/([A-Za-z0-9-]+)\.html[?\s] [NC]
-RewriteRule ^equipe/([A-Za-z0-9-]+)\.html$ /equipe/$1 [R=301,L,NE]
+# Redirect the former spelling, including legacy file and directory variants.
+RewriteRule ^equipe/conchetta(?:\.html|/index\.html|/)?$ https://mrcsalon.ca/equipe/concetta [R=301,L,NC,NE]
 
-# Redirect the former misspelled Concetta URL to the corrected canonical path
-RewriteRule ^equipe/conchetta/?$ /equipe/concetta [R=301,L,NC]
+# Redirect explicit legacy profile URLs before internally serving index.html.
+RewriteCond %{THE_REQUEST} \s/+equipe/(concetta|emilie|jennifer|lola|maryse)\.html[?\s] [NC]
+RewriteRule ^equipe/(concetta|emilie|jennifer|lola|maryse)\.html$ https://mrcsalon.ca/equipe/$1 [R=301,L,NE]
+RewriteCond %{THE_REQUEST} \s/+equipe/(concetta|emilie|jennifer|lola|maryse)/index\.html[?\s] [NC]
+RewriteRule ^equipe/(concetta|emilie|jennifer|lola|maryse)/index\.html$ https://mrcsalon.ca/equipe/$1 [R=301,L,NE]
+RewriteCond %{THE_REQUEST} \s/+equipe/(concetta|emilie|jennifer|lola|maryse)/[?\s] [NC]
+RewriteRule ^equipe/(concetta|emilie|jennifer|lola|maryse)/$ https://mrcsalon.ca/equipe/$1 [R=301,L,NE]
 
-# Serve /equipe/name directly from that profile's index file
-RewriteRule ^equipe/([A-Za-z0-9-]+)/?$ equipe/$1/index.html [L,NC]
+# Normalize host for the six indexed pages only.
+RewriteCond %{HTTP_HOST} !^mrcsalon\.ca$ [NC]
+RewriteRule ^(equipe/(?:concetta|emilie|jennifer|lola|maryse))?$ https://mrcsalon.ca/$1 [R=301,L,NE]
+
+# Normalize protocol; support WHC's possible reverse proxy as well.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteRule ^(equipe/(?:concetta|emilie|jennifer|lola|maryse))?$ https://mrcsalon.ca/$1 [R=301,L,NE]
+
+# Serve the clean profile URL directly; THE_REQUEST above prevents a loop.
+RewriteRule ^equipe/(concetta|emilie|jennifer|lola|maryse)/?$ equipe/$1/index.html [L]
