@@ -35,11 +35,21 @@ export function bookingLink(service,staff='any'){
 }
 const findService=id=>catalog.find(s=>s.id===id);
 const local=(fr,en,lang)=>lang==='en'?en:fr;
+// Standing salon policy (2026-12-30): the assistant may never alter an existing booking.
+export function needsHumanForExistingBooking(text){
+ const t=norm(text).replace(/[’']/g,' ');
+ const mutation=/\b(?:annul\w*|deplac\w*|report\w*|modifi\w*|reprogramm\w*|cancel\w*|reschedul\w*|rebook\w*|postpon\w*)\b/.test(t);
+ const alter=/\b(?:chang\w*|avanc\w*|retard\w*|mov\w*|edit\w*|updat\w*|switch\w*|delay\w*)\b/.test(t);
+ const appointment=/\b(?:rdv|rendez[ -]vous|reservation|booking|appointment|horaire|creneau|time slot)\b/.test(t);
+ return mutation||(alter&&appointment);
+}
+const handoffExisting=(lang)=>({type:'contact',reason:'EXISTING_BOOKING_HUMAN_ONLY',message:local('Pour modifier ou annuler un rendez-vous existant, veuillez appeler le salon. Je ne peux pas effectuer ces changements.','To change or cancel an existing appointment, please call the salon. I cannot make those changes.',lang),contact:{phone:contact.phone}});
 const unknown=(lang)=>({type:'clarify',message:local('Je peux vous aider à choisir un service. Pour une confirmation, contactez le salon.','I can help you choose a service. For confirmation, contact the salon.',lang),contact});
 /** Intent adapter receives enum-like structured input from web, phone or eventual AI.
  * All output cards/links come from allowlist; unknown fields never become commands. */
 export function advise(input={}){
  const lang=input.lang==='en'?'en':'fr', staff=input.staff==='any'||!input.staff?'any':person(input.staff);
+ if(input.intent==='change-existing')return handoffExisting(lang);
  if(!staff)return unknown(lang);
  if(input.intent==='contact')return {type:'contact',contact};
  if(input.intent==='technique'){
@@ -78,6 +88,7 @@ export function interpret(text,lang='fr'){
  const t=norm(text).slice(0,500);
  const staff=[...team,...j].find(n=>t.includes(norm(n)))||'any';
  const a={lang,staff,intent:'recommend'};
+ if(needsHumanForExistingBooking(t))return {...a,intent:'change-existing'};
  if(/petits? explos/.test(t))return {...a,intent:'unknown-child-label'};
  if(/permanente|\bperm\b|keratin|keratine|botox|balayage|meches|highlights|coloration|colour|coloring|technique|toner|gloss/.test(t)){
  const technique=/perm/.test(t)?'perm':/keratin/.test(t)?'keratin':/botox/.test(t)?'botox':/balayage/.test(t)?'balayage':/meches|highlights/.test(t)?'highlights':'color';
