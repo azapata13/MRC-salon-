@@ -184,6 +184,38 @@ html[lang=en] .prism-en{display:inline}
 .g-review-load[hidden]{display:none!important}.g-review-load{margin-top:12px}.g-review-status:empty,.g-review-panel:empty{display:none}.g-review-status{margin-top:12px}.g-review-panel{margin-top:16px;padding:14px;border:1px solid #e7e6df;border-radius:16px;background:#fbfaf5;color:#30332f}.g-review-total{font-weight:700;font-size:clamp(18px,2.5vw,22px);margin:0 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 13px}.g-review-stars{display:inline-block;flex:none;background:linear-gradient(90deg,#b77905 var(--g-review-fill),#c8c2b6 var(--g-review-fill));background-clip:text;-webkit-background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;letter-spacing:1px;font-size:24px;line-height:1.25}.g-review-total .g-review-stars{font-size:30px}.g-review-rating .g-review-stars{font-size:18px}.g-review-rating{display:flex;align-items:center;gap:8px}@media(forced-colors:active){.g-review-stars{background:none;color:CanvasText!important;-webkit-text-fill-color:CanvasText}}.g-review-item{border:1px solid rgba(3,48,30,.12);border-radius:16px;padding:18px;background:#fff;min-width:0;flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}.g-review-item>p{margin:0}.g-review-item .g-review-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;line-height:1.55}.g-review-item .g-review-text.expanded{display:block;overflow:visible;-webkit-line-clamp:unset}.g-review-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;align-items:stretch;padding:2px 2px 10px;overscroll-behavior-x:contain}.g-review-track:focus-visible,.g-review-nav:focus-visible,.g-review-more:focus-visible{outline:2px solid #0b6a47;outline-offset:2px}.g-review-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 10px}.g-review-controls[hidden],.g-review-more[hidden]{display:none!important}.g-review-nav{font:inherit;font-size:20px;width:42px;height:42px;display:grid;place-items:center;background:#fff;color:#214b38;border:1px solid #c9d4ca;border-radius:50%;cursor:pointer}.g-review-nav:disabled{opacity:.35;cursor:default}.g-review-more{align-self:start;font:inherit;font-size:13px;color:#1f6248;background:transparent;border:0;padding:5px 0;text-decoration:underline;cursor:pointer}.g-review-item>a:last-child{font-size:13px;margin-top:auto;padding-top:3px}.g-review-attribution{margin-top:14px}@media(max-width:900px){.g-review-item{flex-basis:calc((100% - 16px)/2)}}@media(max-width:600px){.google-placeholder{gap:14px}.google-placeholder .google-card{padding:16px}.g-review-track{gap:12px}.g-review-item{flex-basis:88%;padding:14px}.g-review-controls{justify-content:flex-start}.g-review-panel{padding:10px}}.g-review-item a{font-weight:700;color:inherit}.g-review-rating{font-weight:700;margin:4px 0}.g-review-date{font-size:12px;color:#61665f}.g-review-text{white-space:pre-line;overflow-wrap:anywhere;font-size:14px;line-height:1.55}.g-review-attribution{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;font-size:12px}.g-review-attribution a{color:inherit;text-decoration:underline}.g-review-attribution .g-review-google-label{font:400 14px Roboto,Arial,sans-serif;white-space:nowrap;color:#5e5e5e}@media(max-width:560px){.g-review-panel{padding:10px}.g-review-item{padding:13px 0}.g-review-total{font-size:18px}.g-review-total .g-review-stars{font-size:27px}}
 </style>
 <link rel="stylesheet" href="/assets/css/booking-first.css?v=20261230-contact"/>
+<style id="mrc-transition-v2">
+/* The legacy logo uses a luminance-to-alpha SVG filter: white paper is transparent
+   and the original black lettering is retained without redrawing or distortion. */
+dialog#transitionPop[hidden],dialog#transitionPop:not([open]){display:none!important}
+dialog#transitionPop{position:fixed;inset:0;margin:auto;z-index:auto;width:min(600px,calc(100vw - 28px));max-width:none;min-height:0;height:max-content;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);aspect-ratio:auto;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:20px;padding:clamp(20px,4vw,34px);overflow-y:auto;overscroll-behavior:contain;isolation:isolate;background:#fff5eb;color:#151515;border:1px solid #e4d7c9;border-radius:26px;box-shadow:0 30px 100px #1515154d;opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:none}
+dialog#transitionPop[open]{animation:mrcTransitionIn .27s ease-out both}
+dialog#transitionPop::backdrop{background:#15151573;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+@keyframes mrcTransitionIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+body.mrc-transition-open{overflow:hidden}
+#transitionPop .transition-logos{display:flex;flex-direction:column;align-items:center;width:100%;gap:10px}
+#transitionPop .legacy-logo{display:block;width:min(248px,76%);height:auto;max-height:152px;object-fit:contain;background:transparent;padding:0;border-radius:0}
+#transitionPop .new-logo{display:block;width:min(320px,90%);height:auto;max-height:160px;object-fit:contain;background:transparent;border-radius:0;padding:0}
+#transitionPop .transition-arrow{color:#827a70;font-size:20px;line-height:1}
+#transitionPop .transition-copy{max-width:470px;width:100%;text-align:center}
+#transitionPop .transition-copy .eyebrow{margin-bottom:8px}
+#transitionPop .transition-copy h2{font-size:clamp(22px,4vw,29px);line-height:1.16;margin:0 0 10px}
+#transitionPop .transition-copy p{font-size:15px;line-height:1.55;color:#56534d;margin:0}
+#transitionPop .transition-actions{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:12px}
+#transitionPop .transition-action{appearance:none;box-sizing:border-box;min-height:48px;padding:11px 10px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.26;border:1px solid #24231f;border-radius:999px;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;background:transparent;color:#24231f}
+#transitionPop .transition-action--close{background:#24231f;color:#fff5eb}
+#transitionPop .transition-action--story:hover{background:#efe3d7;color:#151515}
+#transitionPop .transition-action--close:hover{background:#3c3832;border-color:#3c3832}
+#transitionPop .transition-action:focus-visible{outline:3px solid #605243;outline-offset:4px}
+#transitionPop .transition-en{display:none}
+html[lang^="en"] #transitionPop .transition-fr{display:none}
+html[lang^="en"] #transitionPop .transition-en{display:inline}
+#histoire{scroll-margin-top:100px}
+@media(max-width:560px){dialog#transitionPop{gap:15px;border-radius:22px;padding:22px 18px}#transitionPop .legacy-logo{width:min(202px,72%);max-height:125px}#transitionPop .new-logo{width:min(275px,88%);max-height:132px}#transitionPop .transition-logos{gap:7px}#transitionPop .transition-copy p{font-size:14px}#transitionPop .transition-actions{gap:9px}#transitionPop .transition-action{font-size:13px;min-height:48px}}
+@media(max-width:340px){dialog#transitionPop{padding:22px 15px}#transitionPop .transition-action{font-size:12px;padding:10px 7px}}
+@media(max-height:580px){dialog#transitionPop{gap:12px;padding:18px}#transitionPop .transition-logos{gap:5px}#transitionPop .legacy-logo{max-height:90px}#transitionPop .new-logo{max-height:96px}}
+@media(prefers-reduced-motion:reduce){dialog#transitionPop[open]{animation:none}}
+</style>
 <style>
 /* Accessible footer and contextual link labels; retain the site's visual hierarchy. */
 body.home-page footer .footer-col h2 {font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.72);margin:0 0 14px;font-weight:600;line-height:1.5}
@@ -555,31 +587,81 @@ body.home-page footer .footer-bottom {color:rgba(255,255,255,.72)}
   <div class="map-choice-panel"><button aria-label="Fermer" class="map-choice-close" data-map-close type="button">×</button><span class="eyebrow">Itinéraire</span><h2 id="mapChoiceTitle">Ouvrir l’adresse avec</h2><p>171 Rue Saint-Charles O, Longueuil, QC J4H 1C8</p><div class="map-choice-actions"><a class="map-app apple" href="https://maps.apple.com/?q=MRC%20Salon&address=171%20Rue%20Saint-Charles%20O,%20Longueuil,%20QC%20J4H%201C8" rel="noopener" target="_blank"><span class="map-app-icon"></span><span><strong>Plans</strong><small>Apple Maps</small></span></a><a class="map-app google" href="https://www.google.com/maps/search/?api=1&query=171+Rue+Saint-Charles+O+Longueuil+QC+J4H+1C8" rel="noopener" target="_blank"><span class="map-app-icon">G</span><span><strong>Google Maps</strong><small>Ouvrir l’itinéraire</small></span></a></div></div>
 </div>
 
-<div class="transition-backdrop" id="transitionBackdrop" aria-hidden="true"></div>
-<div class="transition-pop" id="transitionPop" role="dialog" aria-modal="true" aria-labelledby="transitionTitle" tabindex="-1">
-  <button class="transition-close" id="transitionClose" aria-label="Fermer" type="button">×</button>
+<dialog class="transition-pop" id="transitionPop" aria-modal="true" aria-labelledby="transitionTitle" aria-describedby="transitionDescription" hidden>
   <div class="transition-logos">
-    <img class="legacy-logo" src="assets/img/maryse-racine-logo.webp" alt="Ancien logo de Maryse Racine Coiffure & Boutique"/>
+    <svg class="legacy-logo" role="img" aria-label="Maryse Racine Coiffure &amp; Boutique" viewBox="0 0 690 516" width="690" height="516" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="mrcLegacyAlpha" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2126 -0.7152 -0.0722 0 1"/>
+          <feComponentTransfer><feFuncA type="linear" slope="1.005" intercept="-0.005"/></feComponentTransfer>
+        </filter>
+      </defs>
+      <image href="assets/img/maryse-racine-logo.webp" width="690" height="516" filter="url(#mrcLegacyAlpha)"/>
+    </svg>
     <span class="transition-arrow" aria-hidden="true">↓</span>
-    <img class="new-logo" src="assets/img/mrc-logo.webp" alt="Nouveau logo MRC Salon"/>
+    <img class="new-logo" src="assets/img/mrc-logo-black.png" alt="MRC Salon" width="949" height="452"/>
   </div>
   <div class="transition-copy">
     <span class="eyebrow">Une nouvelle identité</span>
     <h2 id="transitionTitle">Maryse Racine Coiffure devient MRC Salon</h2>
-    <p>Même équipe, même savoir-faire et le même accueil chaleureux, avec une nouvelle identité.</p>
-    <a href="#histoire">Découvrir notre histoire →</a>
+    <p id="transitionDescription">Même équipe, même savoir-faire et le même accueil chaleureux, avec une nouvelle identité.</p>
   </div>
-</div>
+  <div class="transition-actions">
+    <a class="transition-action transition-action--story" id="transitionStory" href="#histoire"><span class="transition-fr" lang="fr">Voir notre histoire</span><span class="transition-en" lang="en">See our story</span></a>
+    <button class="transition-action transition-action--close" id="transitionClose" type="button" autofocus><span class="transition-fr" lang="fr">Fermer</span><span class="transition-en" lang="en">Close</span></button>
+  </div>
+</dialog>
 <script>
-window.addEventListener('load',()=>{
-  const p=document.getElementById('transitionPop');
-  const b=document.getElementById('transitionBackdrop');
-  const c=document.getElementById('transitionClose');
-  const hide=()=>{p&&p.classList.add('hide');b&&b.classList.remove('show');sessionStorage.setItem('mrcTransitionSeen','1')};
-  if(!sessionStorage.getItem('mrcTransitionSeen'))setTimeout(()=>{p&&p.classList.add('show');b&&b.classList.add('show')},1000);
-  c&&c.addEventListener('click',hide);
-  b&&b.addEventListener('click',hide);
-});
+(() => {
+  const modal = document.getElementById('transitionPop');
+  const closeButton = document.getElementById('transitionClose');
+  const story = document.getElementById('transitionStory');
+  if (!modal || !closeButton || !story || typeof modal.showModal !== 'function') return;
+  const key = 'mrcTransitionSeenV2';
+  let lastFocused = null;
+  let toStory = false;
+  const remember = () => { try { sessionStorage.setItem(key, '1'); } catch (_) {} };
+  const alreadySeen = () => { try { return sessionStorage.getItem(key) === '1'; } catch (_) { return false; } };
+  const dismiss = () => { if (modal.open) modal.close(); };
+  const open = () => {
+    if (alreadySeen() || modal.open) return;
+    lastFocused = document.activeElement;
+    modal.hidden = false;
+    try {
+      modal.showModal();
+      document.body.classList.add('mrc-transition-open');
+    } catch (_) {
+      modal.hidden = true;
+      return;
+    }
+  };
+  closeButton.addEventListener('click', dismiss);
+  story.addEventListener('click', () => { toStory = true; dismiss(); });
+  // Native dialog's Escape handling and focus isolation remain enabled.
+  modal.addEventListener('close', () => {
+    remember();
+    modal.hidden = true;
+    document.body.classList.remove('mrc-transition-open');
+    if (toStory) {
+      toStory = false;
+      const heading = document.getElementById('histoire')?.querySelector('h2');
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        requestAnimationFrame(() => heading.focus({preventScroll:true}));
+      }
+    } else if (lastFocused instanceof HTMLElement && lastFocused.isConnected) {
+      lastFocused.focus({preventScroll:true});
+    }
+  });
+  // A backdrop click is a dismiss action; clicking the dialog content is not.
+  modal.addEventListener('click', (event) => {
+    if (event.target !== modal) return;
+    const rect = modal.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dismiss();
+  });
+  if (document.readyState === 'complete') setTimeout(open, 1000);
+  else window.addEventListener('load', () => setTimeout(open, 1000), {once:true});
+})();
 </script>
 
 <script defer src="/assets/js/booking-first.js?v=20261229"></script>
