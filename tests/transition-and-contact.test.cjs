@@ -91,7 +91,7 @@ function contactHarness({outcome=200,language='fr',honey='',valid=true,delay=fal
  form.reportValidity=()=>valid; form.querySelector=s=>s==='#service'?service:button;form.reset=()=>{form.resetCount=(form.resetCount||0)+1};
  const payload={name:'Test synthétique',email:'test@example.invalid',phone:'5145550100',service:'Coupe homme',message:'Données fictives',_honey:honey};
  let calls=[];let resolveFetch;
- const perform=()=>{if(outcome==='network')throw Error('network');return {ok:outcome===200,json:async()=>({success:'true',message:'OK'})}};
+ const perform=()=>{if(outcome==='network')throw Error('network');return {status:outcome,ok:outcome===200,json:async()=>({success:true,code:'accepted'})}};
  const fetch=async(url,init)=>{calls.push({url,init});if(delay)await new Promise(r=>resolveFetch=r);return perform()};
  const document={getElementById:id=>id==='mrc-contact-form'?form:status,documentElement:{lang:language}};
  class F {constructor(){return Object.entries(payload)}}
@@ -100,10 +100,10 @@ function contactHarness({outcome=200,language='fr',honey='',valid=true,delay=fal
  form.submit=()=>form.dispatch('submit',{preventDefault:()=>{}});
  return {form,status,button,calls,release:()=>resolveFetch?.()};
 }
-test('FormSubmit success is mocked; endpoint is MRC Gmail and form resets only after acceptance',async()=>{
- const h=contactHarness();await h.form.submit();assert.equal(h.calls.length,1);assert.equal(h.calls[0].url,'https://formsubmit.co/ajax/mrcsalon.inc@gmail.com');assert.equal(h.status.dataset.state,'success');assert.equal(h.form.resetCount,1);assert.equal(h.button.disabled,false);
+test('WHC transport success is mocked; endpoint is same-origin and form resets only after acceptance',async()=>{
+ const h=contactHarness();await h.form.submit();assert.equal(h.calls.length,1);assert.equal(h.calls[0].url,'/mrc-contact.php');assert.equal(h.status.dataset.state,'success');assert.equal(h.form.resetCount,1);assert.equal(h.button.disabled,false);
 });
-test('FormSubmit mocked 503 retains entered message, resets busy state, and allows retry',async()=>{
+test('WHC mocked 503 retains entered message, resets busy state, and allows retry',async()=>{
  const h=contactHarness({outcome:503});await h.form.submit();assert.equal(h.status.dataset.state,'error');assert.equal(h.form.resetCount,undefined);assert.equal(h.button.disabled,false);assert.match(h.status.textContent,/message est conservé/);assert.equal(h.form.attrs['aria-busy'],undefined);
 });
 test('Contact form validates, rejects populated honeypot, and prevents duplicate submissions',async()=>{
@@ -111,6 +111,11 @@ test('Contact form validates, rejects populated honeypot, and prevents duplicate
  const robot=contactHarness({honey:'bot'});await robot.form.submit();assert.equal(robot.calls.length,0);
  const h=contactHarness({delay:true});const first=h.form.submit();await h.form.submit();assert.equal(h.calls.length,1);h.release();await first;assert.equal(h.form.resetCount,1);
 });
-test('English contact failure is shown honestly; direct fallback and opaque native form action remain',async()=>{
- const h=contactHarness({outcome:'network',language:'en'});await h.form.submit();assert.match(h.status.textContent,/could not confirm sending/);assert.match(html,/mailto:mrcsalon\.inc@gmail\.com/);assert.match(html,/<form id="mrc-contact-form" action="https:\/\/formsubmit\.co\/[a-z0-9]+"/);
+test('English contact failure is shown honestly; direct fallback and native form action remain',async()=>{
+ const h=contactHarness({outcome:'network',language:'en'});await h.form.submit();assert.match(h.status.textContent,/could not confirm sending/);assert.match(html,/mailto:mrcsalon\.inc@gmail\.com/);assert.match(html,/<form id="mrc-contact-form" action="\/mrc-contact\.php"/);
+});
+
+test('Server duplicate and rate limits retain content with clear FR/EN feedback',async()=>{
+  const d=contactHarness({outcome:409});await d.form.submit();assert.equal(d.status.dataset.state,'duplicate');assert.equal(d.form.resetCount,undefined);
+  const r=contactHarness({outcome:429,language:'en'});await r.form.submit();assert.equal(r.status.dataset.state,'rate');assert.match(r.status.textContent,/Please wait/);assert.equal(r.form.resetCount,undefined);
 });

@@ -463,17 +463,13 @@ body.home-page footer .footer-bottom {color:rgba(255,255,255,.72)}
 <section class="section contact" id="contact">
   <div class="container contact-grid">
     <div class="contact-copy reveal"><span class="eyebrow">Contact</span><h2>Une question avant votre rendez-vous?</h2><p><span class="prism-fr" lang="fr">Appelez-nous au <a href="tel:+14504422323">(450) 442-2323</a> ou <a href="mailto:mrcsalon.inc@gmail.com">écrivez-nous directement par courriel</a>. Si le formulaire ne répond pas, ces deux options restent disponibles.</span><span class="prism-en" lang="en">Call us at <a href="tel:+14504422323">(450) 442-2323</a> or <a href="mailto:mrcsalon.inc@gmail.com">email us directly</a>. If the form does not respond, both options remain available.</span></p></div>
-    <form id="mrc-contact-form" action="https://formsubmit.co/782e02f555d7a95148ad3526359fcc40" class="form reveal" method="POST">
-      <input name="_subject" type="hidden" value="Nouveau message — MRC Salon"/>
-      <input name="_template" type="hidden" value="table"/>
-      <input name="_captcha" type="hidden" value="false"/>
-      <input name="_url" type="hidden" value="https://mrcsalon.ca/"/>
+    <form id="mrc-contact-form" action="/mrc-contact.php" class="form reveal" method="POST">
       <input name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"/>
       <div class="field"><label for="name">Nom</label><input autocomplete="name" id="name" name="name" maxlength="120" required/></div>
       <div class="field"><label for="phone">Téléphone *</label><input autocomplete="tel" id="phone" name="phone" type="tel" inputmode="tel" maxlength="40" required aria-required="true"/></div>
       <div class="field"><label for="email">Courriel *</label><input autocomplete="email" id="email" name="email" required aria-required="true" type="email" maxlength="254"/></div>
-      <div class="field"><label for="service">Service *</label><select id="service" name="service" required><option value="">Choisir un service</option><option>Coupe homme</option><option data-mrc-women>Coupe femme</option><option>Coupe enfant</option><option data-mrc-women>Coupe + mise en plis</option><option data-mrc-women>Coloration / mèches</option><option>Autre service / question</option></select></div>
-      <div class="field"><label for="personne">Coiffeuse</label><select id="personne" name="personne"><option value="">Choisir</option><option data-jennifer>Jennifer</option><option>Concetta</option><option>Lola</option><option>Émilie</option><option>Maryse</option></select></div>
+      <div class="field"><label for="service">Service *</label><select id="service" name="service" required><option value="">Choisir un service</option><option value="Coupe homme">Coupe homme</option><option data-mrc-women value="Coupe femme">Coupe femme</option><option value="Coupe enfant">Coupe enfant</option><option data-mrc-women value="Coupe + mise en plis">Coupe + mise en plis</option><option data-mrc-women value="Coloration / mèches">Coloration / mèches</option><option value="Autre service / question">Autre service / question</option></select></div>
+      <div class="field"><label for="personne">Coiffeuse</label><select id="personne" name="personne"><option value="">Choisir</option><option data-jennifer value="Jennifer">Jennifer</option><option value="Concetta">Concetta</option><option value="Lola">Lola</option><option value="Émilie">Émilie</option><option value="Maryse">Maryse</option></select></div>
       <div class="field full"><label for="message">Message</label><textarea id="message" name="message" maxlength="4000" required></textarea></div>
       <div class="form-note"><span class="prism-fr" lang="fr">Pour réserver, choisissez d’abord votre service. Les services pour femmes sont offerts par Concetta, Lola, Émilie et Maryse.</span><span class="prism-en" lang="en">To book, choose your service first. Women's services are offered by Concetta, Lola, Émilie and Maryse.</span></div>
       <button class="btn btn-green" type="submit"><span class="prism-fr" lang="fr">Envoyer le message</span><span class="prism-en" lang="en">Send message</span></button>
@@ -488,7 +484,9 @@ body.home-page footer .footer-bottom {color:rgba(255,255,255,.72)}
       let inFlight = false;
       const words = {
         pending: ['Envoi en cours…', 'Sending…'],
-        success: ['Merci! Le service a accepté votre message.', 'Thank you! The service accepted your message.'],
+        success: ['Merci! Votre message a été accepté pour envoi.', 'Thank you! Your message has been accepted for delivery.'],
+        duplicate: ['Un message identique a déjà été soumis. Pour confirmer sa réception, veuillez nous appeler ou nous écrire directement.', 'An identical message has already been submitted. To confirm receipt, please call or email us directly.'],
+        rate: ['Veuillez patienter avant de réessayer, ou communiquez directement avec le salon.', 'Please wait before trying again, or contact the salon directly.'],
         error: ['Impossible de confirmer l’envoi. Votre message est conservé ci-dessus. Vous pouvez nous appeler ou écrire directement au salon.', 'We could not confirm sending. Your message remains above. You can call or email the salon directly.']
       };
       const announce = (kind) => {
@@ -509,16 +507,18 @@ body.home-page footer .footer-bottom {color:rgba(255,255,255,.72)}
         const abort = new AbortController();
         const timer = window.setTimeout(() => abort.abort(), 15000);
         try {
-          const response = await fetch('https://formsubmit.co/ajax/mrcsalon.inc@gmail.com', {
+          const response = await fetch('/mrc-contact.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify(data),
             signal: abort.signal,
-            credentials: 'omit'
+            credentials: 'same-origin'
           });
+          if (response.status === 409) { announce('duplicate'); return; }
+          if (response.status === 429) { announce('rate'); return; }
           if (!response.ok) throw new Error('Service unavailable');
           const result = await response.json();
-          if ((result.success !== true && result.success !== 'true') || /activat|confirm.*email/i.test(String(result.message || ''))) throw new Error('Submission not confirmed');
+          if (result.success !== true || result.code !== 'accepted') throw new Error('Submission not confirmed');
           form.reset();
           form.querySelector('#service')?.dispatchEvent(new Event('change'));
           announce('success');
